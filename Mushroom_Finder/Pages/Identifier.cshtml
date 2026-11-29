@@ -4,6 +4,12 @@
     ViewData["Title"] = "Mushroom Identifier";
 }
 
+@page
+@model Mushroom_Finder.Pages.IdentifierModel
+@{
+    ViewData["Title"] = "Mushroom Identifier";
+}
+
 <div class="identifier-page">
     <header class="identifier-intro">
         <h1>Mushroom Identifier</h1>
@@ -63,33 +69,87 @@
                 <h3 class="identifier-section-title">Cap shape</h3>
                 <details class="identifier-options">
                     <summary>Select a cap shape</summary>
-                    <label><input type="radio" name="cap shape" value="Convex"> Convex</label><br>
-                    <label><input type="radio" name="cap shape" value="Conical"> Cone</label><br>
-                    <label><input type="radio" name="cap shape" value="Bell"> Bell</label><br />
-                    <label><input type="radio" name="cap shape" value="Spherical"> Spherical</label><br>
-                    <label><input type="radio" name="cap shape" value="Flat"> Flat</label><br>
-                    <label><input type="radio" name="cap shape" value="Other"> None of the above</label> <br>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Convex"> Convex</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroom-appreciation.com/wp-content/uploads/2023/10/2-1.jpg" alt="Fly agaric mushroom"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Conical"> Cone</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.first-nature.com/fungi/images/bolbitiaceae/conocybe-apala1.jpg" alt="Milky conecap mushroom"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Spherical"> Spherical</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://gallowaywildfoods.com/wp-content/uploads/2014/10/OBB-rude-e1412869845497-300x290.jpg" alt="Young orange birch bolete"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Flat"> Flat</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Rehbrauner_Dachpilz_Bruderwald-20251017-RM-164830.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Deercap"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Sunken"> Sunken</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA1_PlMA7pfgZnGGHmFDY7vLFqTfFI3BKgkrswljcoafPreTUfbODwzxfc&s=10" alt="Birch Milkcap"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="cap shape" value="Other"> None of the above</label>
+                    </div>
                 </details>
 
                 <h3 class="identifier-section-title">Additional characteristics</h3>
                 <details class="identifier-options">
                     <summary>Gills and Stem shape</summary>
                     <p class="option-group-label">Gills</p>
-                    <label><input type="radio" name="gills" value="Adnate"> Adnate</label><br>
-                    <label><input type="radio" name="gills" value="Adnexed"> Adnexed</label><br>
-                    <label><input type="radio" name="gills" value="Decurrent"> Decurrent</label><br>
-                    <label><input type="radio" name="gills" value="Free"> Free</label><br>
-                    <label><input type="radio" name="gills" value="Sinuate"> Sinuate</label><br>
-                    <label><input type="radio" name="gills" value="Pores"> Pores</label><br>
-                    <label><input type="radio" name="gills" value="None of the above"> None of the above</label><br>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Adnate"> Adnate</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroomthejournal.com/greatlakesdata/Terms/Images/Entolgills523.jpg" alt="Adnate gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Adnexed"> Adnexed</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://inaturalist-open-data.s3.amazonaws.com/photos/162103596/medium.jpg" alt="Adnexed gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Decurrent"> Decurrent</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Clitopilus.prunulus2.-.lindsey.jpg/250px-Clitopilus.prunulus2.-.lindsey.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="Decurrent gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Free"> Free</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.first-nature.com/fungi/images/agaricaceae/agaricus-campestris10.jpg" alt="Free gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Sinuate"> Sinuate</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroomthejournal.com/greatlakesdata/Terms/Images/Gymuneside162.JPG" alt="Sinuate gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Pores"> Pores</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroom-appreciation.com/wp-content/uploads/2022/02/gills-feature.jpg" alt="Pores gills example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="gills" value="Other"> None of the above</label>
+                    </div>
+
                     <p class="option-group-label">Stem shape</p>
-                    <label><input type="radio" name="stem shape" value="Equal"> Equal</label><br>
-                    <label><input type="radio" name="stem shape" value="Club"> Club</label><br>
-                    <label><input type="radio" name="stem shape" value="Bulbous"> Bulbous</label><br>
-                    <label><input type="radio" name="stem shape" value="Swollen"> Swollen</label><br>
-                    <label><input type="radio" name="stem shape" value="Rooting"> Rooting</label><br>
-                    <label><input type="radio" name="stem shape" value="Cup"> Cup</label><br>
-                    <label><input type="radio" name="stem shape" value="Rhizomorphs"> Rhizomorphs</label>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Equal"> Equal</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroom-appreciation.com/wp-content/uploads/2024/07/Leucoagaricus-leucothites.jpg" alt="Equal stem shape example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Club"> Club</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.mushroom-appreciation.com/wp-content/uploads/2025/01/truncated-club-coral-4.jpg" alt="Club stem shape example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Bulbous"> Bulbous</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHSP2mN7CZ9p2F7bnXblcCmG2PD-3t1QniiyM63VQKpAlYh6O8KPHRbMX&s=10" alt="Bulbous stem shape example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Swollen"> Swollen</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://www.first-nature.com/fungi/images/marasmiaceae/gymnopus-fusipes1.jpg" alt="Swollen stem shape example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Rooted"> Rooted</label>
+                        <details class="feature-help"><summary>ⓘ</summary><div class="feature-placeholder"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Xerula.radicata3.-.lindsey.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Rooting stem shape example"></div></details>
+                    </div>
+                    <div class="option-row">
+                        <label><input type="radio" name="stem shape" value="Other"> None of the above</label>
+                    </div>
                 </details>
 
                 <button type="submit" class="identifier-search-button">Search</button>
@@ -109,6 +169,102 @@
         </section>
     </div>
 </div>
+
+<style>
+    .option-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .option-row > label {
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .feature-help {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 0;
+    }
+
+    .feature-help > summary {
+        display: inline-block;
+        flex-shrink: 0;
+        cursor: pointer;
+        list-style: none;
+        font-family: Arial, sans-serif;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .feature-help > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .feature-placeholder {
+        display: none;
+        position: static !important;
+        width: 100% !important;
+        max-width: 480px !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 0 4px 0 !important;
+        padding: 6px !important;
+        border: 1px solid #999 !important;
+        border-radius: 6px !important;
+        background: #e8e8e8 !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    details.feature-help[open] > .feature-placeholder {
+        display: block !important;
+    }
+
+    .feature-placeholder img {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 4px !important;
+        object-fit: contain !important;
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.feature-help > summary').forEach(function (summary) {
+        summary.addEventListener('click', function (event) {
+            event.preventDefault();
+            const current = summary.parentElement;
+            const wasOpen = current.hasAttribute('open');
+
+            document.querySelectorAll('details.feature-help[open]').forEach(function (openFeature) {
+                openFeature.removeAttribute('open');
+            });
+
+            if (!wasOpen) {
+                current.setAttribute('open', '');
+            }
+        });
+    });
+
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('.feature-placeholder') || event.target.closest('.feature-help > summary')) {
+            return;
+        }
+
+        document.querySelectorAll('details.feature-help[open]').forEach(function (openFeature) {
+            openFeature.removeAttribute('open');
+        });
+    });
+</script>
 
 <script>
     document.querySelectorAll('input[name="color"]').forEach(function (colorInput) {
@@ -130,5 +286,3 @@
         });
     });
 </script>
-
-
