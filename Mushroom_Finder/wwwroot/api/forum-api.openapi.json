@@ -1,0 +1,153 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mushroom Finder Community Forum API",
+    "version": "1.0.0",
+    "description": "Read-only public Community Forum endpoints. Returns only public forum information."
+  },
+  "paths": {
+    "/api/forum/posts": {
+      "get": {
+        "summary": "Get all public forum posts",
+        "operationId": "GetForumPosts",
+        "responses": {
+          "200": {
+            "description": "Posts returned successfully (empty array when no posts exist).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ForumPostResponse"
+                  }
+                },
+                "examples": {
+                  "sample": {
+                    "value": [
+                      {
+                        "postId": 42,
+                        "category": "Help Me Identify",
+                        "title": "Can anyone identify this mushroom?",
+                        "description": "Found this near an oak tree after rain.",
+                        "communityUserName": "ForestWalker",
+                        "createdUtc": "2026-11-30T12:15:00Z",
+                        "commentCount": 3,
+                        "showSafetyDisclaimer": true,
+                        "safetyDisclaimer": "Community suggestions do not confirm mushroom identification or edibility. Never use them to determine whether a mushroom is safe to eat."
+                      }
+                    ]
+                  },
+                  "empty": {
+                    "value": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forum/posts/{id}": {
+      "get": {
+        "summary": "Get a public forum post by id",
+        "operationId": "GetForumPostById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Forum post id",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Post returned successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForumPostResponse"
+                },
+                "examples": {
+                  "sample": {
+                    "value": {
+                      "postId": 42,
+                      "category": "Share a Discovery",
+                      "title": "Beautiful cluster near the trail",
+                      "description": "Saw a group of bright caps this morning.",
+                      "communityUserName": "MushroomFan",
+                      "createdUtc": "2026-11-30T12:15:00Z",
+                      "commentCount": 1,
+                      "showSafetyDisclaimer": false,
+                      "safetyDisclaimer": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Post not found."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ForumPostResponse": {
+        "type": "object",
+        "required": [
+          "postId",
+          "category",
+          "title",
+          "description",
+          "communityUserName",
+          "createdUtc",
+          "commentCount",
+          "showSafetyDisclaimer"
+        ],
+        "properties": {
+          "postId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "category": {
+            "type": "string",
+            "description": "User-friendly category label shown in the forum UI."
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "communityUserName": {
+            "type": "string",
+            "description": "Public community username with privacy sanitization applied."
+          },
+          "createdUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "showSafetyDisclaimer": {
+            "type": "boolean"
+          },
+          "safetyDisclaimer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}

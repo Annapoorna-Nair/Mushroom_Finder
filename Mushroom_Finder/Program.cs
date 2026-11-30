@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Mushroom_Finder.Api;
 using Mushroom_Finder.Data;
 using Mushroom_Finder.Services;
 
@@ -22,6 +23,14 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 })
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddSingleton<IMushroomCatalog, InMemoryMushroomCatalog>();
+builder.Services.AddHttpClient<GbifService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+builder.Services.AddHttpClient<OpenMeteoService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -47,6 +56,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
+app.MapForumApiEndpoints();
 
 app.Run();
 

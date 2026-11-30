@@ -1,0 +1,181 @@
+@page "/Explore"
+@model Mushroom_Finder.Pages.ExploreModel
+@{
+    ViewData["Title"] = "Explore";
+}
+
+<div class="explore-page">
+    <header class="explore-header-card">
+        <h1>Explore</h1>
+        <p>Discover mushroom taxonomy and outdoor conditions from public data services.</p>
+    </header>
+
+    <div class="explore-layout">
+        <section class="explore-section-card" aria-labelledby="species-heading">
+            <div class="explore-section-title-row">
+                <span class="explore-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M6 19c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+                        <path d="M12 13V9"></path>
+                        <path d="M4 9c2.4-3.4 13.6-3.4 16 0"></path>
+                    </svg>
+                </span>
+                <h2 id="species-heading">Discover Mushroom Species</h2>
+            </div>
+
+            <p class="explore-section-description">Search GBIF for fungal species and taxonomy details. Taxonomy data does not confirm identification, edibility, or toxicity.</p>
+
+            <form method="post" asp-page-handler="SearchSpecies" class="explore-form" data-loading-target="species-loading-state">
+                <label asp-for="SpeciesQuery" class="explore-label"></label>
+                <div class="explore-form-row">
+                    <input asp-for="SpeciesQuery" class="explore-input" placeholder="e.g., amanita, chanterelle" />
+                    <button type="submit" class="explore-button">Search Species</button>
+                </div>
+            </form>
+
+            <p id="species-loading-state" class="explore-loading" role="status" aria-live="polite" hidden>Loading species results...</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.SpeciesErrorMessage))
+            {
+                <p class="explore-error" role="alert">@Model.SpeciesErrorMessage</p>
+            }
+            else if (!Model.SpeciesSearched)
+            {
+                <p class="explore-initial">Start by entering a species name to retrieve fungal taxonomy from GBIF.</p>
+            }
+            else if (Model.SpeciesResults.Count == 0)
+            {
+                <p class="explore-empty" role="status">No fungal species were found for that query.</p>
+            }
+            else
+            {
+                <ul class="explore-result-list">
+                    @foreach (var species in Model.SpeciesResults)
+                    {
+                        <li class="explore-result-item">
+                            <h3>@species.ScientificName</h3>
+                            <p><strong>Common name:</strong> @(string.IsNullOrWhiteSpace(species.CommonName) ? "Not available" : species.CommonName)</p>
+                            <p><strong>Family:</strong> @species.Family</p>
+                            <p><strong>Genus:</strong> @species.Genus</p>
+                            <p><strong>Kingdom:</strong> @species.Kingdom</p>
+                        </li>
+                    }
+                </ul>
+            }
+
+            <p class="explore-source">Source: <a href="https://www.gbif.org/developer/summary" target="_blank" rel="noopener noreferrer">GBIF API</a></p>
+        </section>
+
+        <section class="explore-section-card" aria-labelledby="weather-heading">
+            <div class="explore-section-title-row">
+                <span class="explore-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M20 17.6A4.6 4.6 0 0 0 16 10a6 6 0 1 0-11.2 3.2A3.5 3.5 0 0 0 5 20h13a3 3 0 0 0 2-2.4Z"></path>
+                    </svg>
+                </span>
+                <h2 id="weather-heading">Outdoor Conditions</h2>
+            </div>
+
+            <p class="explore-section-description">Search a city or town, choose the correct location, and view current outdoor conditions from Open-Meteo.</p>
+
+            <form method="post" asp-page-handler="SearchWeather" class="explore-form" data-loading-target="weather-loading-state">
+                <label asp-for="WeatherCityQuery" class="explore-label"></label>
+                <div class="explore-form-row">
+                    <input asp-for="WeatherCityQuery" class="explore-input" placeholder="e.g., Seattle" />
+                    <button type="submit" class="explore-button">Find Locations</button>
+                </div>
+            </form>
+
+            <p id="weather-loading-state" class="explore-loading" role="status" aria-live="polite" hidden>Loading weather location data...</p>
+
+            @if (Model.WeatherSelectionRequired)
+            {
+                <form method="post" asp-page-handler="SelectWeatherLocation" class="explore-form" data-loading-target="weather-fetch-loading-state">
+                    <input type="hidden" asp-for="WeatherCityQuery" />
+                    <input type="hidden" asp-for="WeatherCandidatesJson" />
+
+                    <label asp-for="SelectedLocationIndex" class="explore-label">Select location match</label>
+                    <div class="explore-form-row explore-form-row-stack">
+                        <select asp-for="SelectedLocationIndex" class="explore-input explore-select">
+                            <option value="">Choose a location</option>
+                            @foreach (var option in Model.WeatherLocationOptions)
+                            {
+                                <option value="@option.Index">@option.DisplayName</option>
+                            }
+                        </select>
+                        <button type="submit" class="explore-button">Get Weather</button>
+                    </div>
+                </form>
+                <p id="weather-fetch-loading-state" class="explore-loading" role="status" aria-live="polite" hidden>Loading weather observations...</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.WeatherErrorMessage))
+            {
+                <p class="explore-error" role="alert">@Model.WeatherErrorMessage</p>
+            }
+            else if (!Model.WeatherSearched)
+            {
+                <p class="explore-initial">Enter a city or town to look up outdoor conditions.</p>
+            }
+            else if (Model.WeatherObservation is null && Model.WeatherLocationOptions.Count == 0)
+            {
+                <p class="explore-empty" role="status">No matching locations were found for that search.</p>
+            }
+            else if (Model.WeatherObservation is not null)
+            {
+                <article class="explore-weather-card">
+                    <h3>@Model.SelectedLocationDisplayName</h3>
+                    <p><strong>Observation time:</strong> @Model.WeatherObservation.ObservationTime</p>
+                    <p><strong>Timezone:</strong> @Model.WeatherObservation.Timezone</p>
+                    <p><strong>Temperature:</strong> @Model.WeatherObservation.Temperature @Model.WeatherObservation.TemperatureUnit</p>
+                    <p><strong>Relative humidity:</strong> @Model.WeatherObservation.RelativeHumidity @Model.WeatherObservation.RelativeHumidityUnit</p>
+                    <p><strong>Precipitation:</strong> @Model.WeatherObservation.Precipitation @Model.WeatherObservation.PrecipitationUnit</p>
+                    <p><strong>Conditions:</strong> @Model.WeatherObservation.WeatherCondition</p>
+                </article>
+            }
+
+            <p class="explore-source">Source: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo APIs</a></p>
+        </section>
+    </div>
+
+    <section class="explore-safety-note" aria-label="Explore safely">
+        <span class="explore-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 21s8-3.8 8-9.4V5.8L12 3 4 5.8v5.8C4 17.2 12 21 12 21Z"></path>
+                <path d="m8.6 12.2 2.1 2.1 4.6-4.7"></path>
+            </svg>
+        </span>
+        <div>
+            <h2>Explore safely.</h2>
+            <p>Public data and community information do not confirm mushroom identification or edibility. Never use online data to determine whether a mushroom is safe to eat.</p>
+        </div>
+    </section>
+
+    <section class="explore-community-resources" aria-labelledby="community-resources-heading">
+        <h2 id="community-resources-heading">Community Resources</h2>
+        <p>Discover additional information and resources from our community partners.</p>
+        <p class="explore-coming-soon">Coming soon</p>
+    </section>
+</div>
+
+@section Scripts
+{
+    <script>
+        (function () {
+            const forms = document.querySelectorAll('form[data-loading-target]');
+            forms.forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    const targetId = form.getAttribute('data-loading-target');
+                    if (!targetId) {
+                        return;
+                    }
+
+                    const status = document.getElementById(targetId);
+                    if (status) {
+                        status.hidden = false;
+                    }
+                });
+            });
+        })();
+    </script>
+}
