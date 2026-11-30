@@ -1,0 +1,20 @@
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="mf-account-shell">
+    <section class="mf-account-card" aria-labelledby="accountHeading">
+        <h1 id="accountHeading" class="mf-account-title h3">My Account</h1>
+        <p class="mf-account-subtitle">Manage your Mushroom Finder account.</p>
+
+        <partial name="_ManageNav" />
+
+        <div class="mf-account-content">
+            @RenderBody()
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

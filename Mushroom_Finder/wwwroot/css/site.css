@@ -391,3 +391,148 @@ button, input, select, textarea {
     font-size: 1.15rem;
     margin-top: 24px;
 }
+
+.mf-nav-button {
+    border: none;
+    width: 100%;
+}
+
+.mf-auth-shell {
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 0;
+}
+
+.mf-auth-card {
+    width: min(100%, 560px);
+    background-color: var(--mf-card-cream);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.mf-auth-title {
+    font-family: 'Lora', Georgia, serif;
+    margin-bottom: 0.5rem;
+}
+
+.mf-auth-description,
+.mf-auth-note {
+    margin-bottom: 1rem;
+}
+
+.mf-auth-form .mf-label {
+    display: block;
+    font-weight: 600;
+    margin-left: 0;
+}
+
+.mf-password-wrap {
+    position: relative;
+}
+
+.mf-password-wrap .mf-input {
+    padding-right: 5.5rem;
+}
+
+.mf-password-toggle {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--mf-footer-olive);
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 8px;
+}
+
+.mf-password-toggle:focus-visible,
+.mf-account-tab:focus-visible,
+.mf-account-link:focus-visible,
+.mf-auth-link:focus-visible {
+    outline: 3px solid var(--mf-footer-olive);
+    outline-offset: 2px;
+}
+
+.mf-auth-link {
+    color: var(--mf-footer-olive);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mf-auth-link:hover {
+    text-decoration: underline;
+}
+
+.mf-auth-hints {
+    margin-top: 0.35rem;
+    margin-bottom: 1rem;
+    padding-left: 1.2rem;
+}
+
+.mf-validation-summary ul {
+    margin-bottom: 0;
+}
+
+.mf-account-shell {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0.5rem 0;
+}
+
+.mf-account-card {
+    width: min(100%, 900px);
+    background-color: var(--mf-card-cream);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.mf-account-title {
+    font-family: 'Lora', Georgia, serif;
+    margin-bottom: 0.4rem;
+}
+
+.mf-account-subtitle {
+    margin-bottom: 1rem;
+}
+
+.mf-account-nav {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.mf-account-tab {
+    background-color: var(--mf-pill-sage);
+    border-radius: 999px;
+    color: var(--mf-text-dark);
+    text-decoration: none;
+    padding: 0.45rem 1rem;
+    font-weight: 600;
+    border: 1px solid rgba(73, 56, 45, 0.35);
+}
+
+.mf-account-tab.active,
+.mf-account-tab:hover {
+    background-color: var(--mf-footer-olive);
+    color: var(--mf-card-cream);
+}
+
+.mf-account-content {
+    margin-top: 0.8rem;
+}
+
+.mf-account-link {
+    color: var(--mf-footer-olive);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mf-account-link:hover {
+    text-decoration: underline;
+}
