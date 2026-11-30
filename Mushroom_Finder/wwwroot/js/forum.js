@@ -14,12 +14,34 @@
     const fullFeedEmpty = page.querySelector('[data-empty-state="full-feed"]');
     const categoryEmpty = page.querySelector('[data-empty-state="category"]');
     const emptyCategoryMessage = page.querySelector("[data-empty-category-message]");
+    const displayLabels = {
+        "All posts": "All Posts",
+        "ID Request": "Help Me Identify",
+        "Just Sharing": "Share a Discovery",
+        "My posts": "My Posts"
+    };
+
+    function getCategoryDisplayLabel(category) {
+        return displayLabels[category] || category;
+    }
+
+    function isPostVisibleForCategory(post, category) {
+        if (category === "All posts") {
+            return true;
+        }
+
+        if (category === "My posts") {
+            return post.dataset.postOwned === "true";
+        }
+
+        return post.dataset.postCategory === category;
+    }
 
     function applyFilter(category) {
         let visibleCount = 0;
 
         posts.forEach(function (post) {
-            const isVisible = category === "All posts" || post.dataset.postCategory === category;
+            const isVisible = isPostVisibleForCategory(post, category);
             post.hidden = !isVisible;
             if (isVisible) {
                 visibleCount += 1;
@@ -41,14 +63,17 @@
         const categoryIsEmpty = !feedIsEmpty && visibleCount === 0;
         categoryEmpty.hidden = !categoryIsEmpty;
         if (categoryIsEmpty) {
-            emptyCategoryMessage.textContent = "No posts are available in " + category + ".";
-            status.textContent = "No posts are available in " + category + ".";
+            const emptyMessage = category === "My posts"
+                ? "You haven't created any posts yet."
+                : "No posts in this category yet.";
+            emptyCategoryMessage.textContent = emptyMessage;
+            status.textContent = emptyMessage;
         } else if (feedIsEmpty) {
-            status.textContent = "No posts to show.";
+            status.textContent = "Be the first to share a mushroom discovery!";
         } else if (category === "All posts") {
             status.textContent = "Showing " + visibleCount + " post" + (visibleCount === 1 ? "." : "s.");
         } else {
-            status.textContent = "Showing " + visibleCount + " " + category + " post" + (visibleCount === 1 ? "." : "s.");
+            status.textContent = "Showing " + visibleCount + " " + getCategoryDisplayLabel(category) + " post" + (visibleCount === 1 ? "." : "s.");
         }
     }
 

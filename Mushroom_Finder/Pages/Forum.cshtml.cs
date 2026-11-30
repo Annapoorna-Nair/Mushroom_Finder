@@ -1,47 +1,87 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Mushroom_Finder.Data;
 
-namespace Mushroom_Finder.Pages.Shared
+namespace Mushroom_Finder.Pages;
+
+public class ForumModel : PageModel
 {
-    public class ForumModel : PageModel
-    {
-        public IReadOnlyList<ForumPost> Posts { get; } =
-        [
-            new ForumPost(
-                "ID Request",
-                "[Pacific Northwest] Brown mushrooms growing on a fallen log",
-                "ForestWalker",
-                "2 days ago",
-                "Found these in a damp, shaded area. The caps are about 5 cm wide. Can anyone suggest features I should check?",
-                null,
-                null,
-                null,
-                true),
-            new ForumPost(
-                "Just Sharing",
-                "[Northern California] A morning walk after the rain",
-                "MossAndMore",
-                "5 hours ago",
-                "Spotted several clusters along the trail today. I loved the range of shapes and colors.",
-                null,
-                null,
-                null,
-                false)
-        ];
+    public const string AllPostsCategory = "All posts";
+    public const string MyPostsCategory = "My posts";
+    public const string IdRequestCategory = "ID Request";
+    public const string JustSharingCategory = "Just Sharing";
 
-        public void OnGet()
-        {
-        }
+    private readonly ApplicationDbContext _dbContext;
+
+    public ForumModel(ApplicationDbContext dbContext)
+    {
+        _dbContext = dbContext;
     }
 
-    public sealed record ForumPost(
+    public IReadOnlyList<ForumPostViewModel> Posts { get; private set; } = [];
+
+    public bool IsAuthenticated => User.Identity?.IsAuthenticated == true;
+
+    [TempData]
+    public string? StatusMessage { get; set; }
+
+    public async Task OnGetAsync()
+    {
+        var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+        var posts = await _dbContext.ForumPosts
+            .AsNoTracking()
+            .Include(post => post.Author)
+            .OrderByDescending(post => post.CreatedUtc)
+            .ToListAsync();
+
+        Posts = posts
+            .Select(post => new ForumPostViewModel(
+                post.ForumPostId,
+                post.Category,
+                post.Title,
+                SanitizePublicUserName(post.Author?.UserName),
+                post.CreatedUtc,
+                post.Body,
+                post.ShowSafetyDisclaimer,
+                !string.IsNullOrWhiteSpace(currentUserId) && post.AuthorId == currentUserId))
+            .ToList();
+    }
+
+    private static string SanitizePublicUserName(string? userName)
+    {
+        if (string.IsNullOrWhiteSpace(userName) || userName.Contains('@'))
+        {
+            return "Account";
+        }
+
+        return userName;
+    }
+
+    public static string GetCategoryDisplayLabel(string category)
+    {
+        return category switch
+        {
+            IdRequestCategory => "Help Me Identify",
+            JustSharingCategory => "Share a Discovery",
+            AllPostsCategory => "All Posts",
+            MyPostsCategory => "My Posts",
+            _ => category
+        };
+    }
+
+    public sealed record ForumPostViewModel(
+        int ForumPostId,
         string Category,
         string Title,
         string AuthorDisplayName,
-        string DisplayDate,
+        DateTimeOffset CreatedUtc,
         string Body,
-        string? PhotoUrl,
-        string? PhotoAltText,
-        string? PhotoSourceAndRights,
-        bool ShowSafetyDisclaimer);
+        bool ShowSafetyDisclaimer,
+        bool IsOwnedByCurrentUser)
+    {
+        public string DisplayDate => CreatedUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt");
+    }
 }
