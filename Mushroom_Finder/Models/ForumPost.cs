@@ -36,4 +36,6 @@ public sealed class ForumPost
     public string? PhotoSourceAndRights { get; set; }
 
     public bool ShowSafetyDisclaimer { get; set; }
+
+    public ICollection<ForumComment> Comments { get; set; } = new List<ForumComment>();
 }

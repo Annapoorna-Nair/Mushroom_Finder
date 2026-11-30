@@ -146,6 +146,115 @@
                                 </div>
                             </div>
                         }
+
+                        <details class="forum-comments" @(Model.OpenPostId == post.ForumPostId ? "open" : null)>
+                            <summary class="forum-comments-summary">
+                                <span class="forum-comments-summary-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"></path>
+                                    </svg>
+                                </span>
+                                <span class="forum-comments-summary-label">Discussion (@post.CommentCount)</span>
+                                <span class="forum-comments-chevron" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </span>
+                            </summary>
+
+                            <div class="forum-comments-body">
+                                @if (post.CommentCount == 0)
+                                {
+                                    <p class="forum-comments-empty">No comments yet. Be the first to join the discussion.</p>
+                                }
+                                else
+                                {
+                                    <div class="forum-comment-list">
+                                        @foreach (var comment in post.Comments)
+                                        {
+                                            <article class="forum-comment-item">
+                                                <header class="forum-comment-header">
+                                                    <p class="forum-comment-meta">
+                                                        <span class="forum-comment-author">@comment.AuthorDisplayName</span>
+                                                        <span aria-hidden="true"> &middot; </span>
+                                                        <time datetime="@comment.CreatedUtc.ToString("o")">@comment.DisplayDate</time>
+                                                    </p>
+
+                                                    @if (comment.IsOwnedByCurrentUser && Model.EditingCommentId != comment.ForumCommentId)
+                                                    {
+                                                        <div class="forum-comment-owner-actions">
+                                                            <a asp-page="/Forum"
+                                                               asp-route-openPostId="@post.ForumPostId"
+                                                               asp-route-editCommentId="@comment.ForumCommentId"
+                                                               class="forum-post-action-link">Edit</a>
+                                                            <form method="post"
+                                                                  asp-page-handler="DeleteComment"
+                                                                  asp-route-forumPostId="@post.ForumPostId"
+                                                                  asp-route-commentId="@comment.ForumCommentId">
+                                                                <button type="submit" class="forum-post-action-link forum-post-action-link-danger">Delete</button>
+                                                            </form>
+                                                        </div>
+                                                    }
+                                                </header>
+
+                                                @if (Model.EditingCommentId == comment.ForumCommentId)
+                                                {
+                                                    <form method="post"
+                                                          asp-page-handler="SaveComment"
+                                                          asp-route-forumPostId="@post.ForumPostId"
+                                                          asp-route-commentId="@comment.ForumCommentId"
+                                                          class="forum-comment-form"
+                                                          novalidate>
+                                                        <label class="forum-comment-label" for="edit-comment-@comment.ForumCommentId">Edit comment</label>
+                                                        <textarea id="edit-comment-@comment.ForumCommentId" name="commentBody" class="forum-comment-input" maxlength="1000" rows="3">@Model.PendingEditCommentBody</textarea>
+                                                        @if (Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId == comment.ForumCommentId && !string.IsNullOrWhiteSpace(Model.ValidationMessage))
+                                                        {
+                                                            <p class="text-danger forum-comment-validation" role="alert">@Model.ValidationMessage</p>
+                                                        }
+                                                        <div class="forum-comment-actions">
+                                                            <a asp-page="/Forum" asp-route-openPostId="@post.ForumPostId" class="forum-post-action-link">Cancel</a>
+                                                            <button type="submit" class="forum-comment-submit">Save</button>
+                                                        </div>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <p class="forum-comment-body">@comment.Body</p>
+                                                }
+                                            </article>
+                                        }
+                                    </div>
+                                }
+
+                                @if (Model.IsAuthenticated)
+                                {
+                                    <form method="post"
+                                          asp-page-handler="AddComment"
+                                          asp-route-forumPostId="@post.ForumPostId"
+                                          class="forum-comment-form"
+                                          novalidate>
+                                        <label class="forum-comment-label" for="add-comment-@post.ForumPostId">Join the discussion</label>
+                                        <textarea id="add-comment-@post.ForumPostId" name="commentBody" class="forum-comment-input" maxlength="1000" rows="3" placeholder="Share your thoughts or ask a question...">@(Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId is null ? Model.PendingCommentBody : string.Empty)</textarea>
+                                        @if (Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId is null && !string.IsNullOrWhiteSpace(Model.ValidationMessage))
+                                        {
+                                            <p class="text-danger forum-comment-validation" role="alert">@Model.ValidationMessage</p>
+                                        }
+                                        <div class="forum-comment-actions forum-comment-actions-submit">
+                                            <button type="submit" class="forum-comment-submit">Post Comment</button>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <p class="forum-comment-signin">
+                                        <a asp-area="Identity"
+                                           asp-page="/Account/Login"
+                                           asp-route-returnUrl="@Url.Page("/Forum", new { openPostId = post.ForumPostId })"
+                                           class="forum-comment-signin-link">Sign in to join the discussion.</a>
+                                    </p>
+                                }
+                            </div>
+                        </details>
                     </article>
                 }
             </div>
