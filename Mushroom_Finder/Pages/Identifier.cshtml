@@ -151,15 +151,22 @@
         </section>
 
         <section class="identifier-results-card">
-            <div class="identifier-result-grid">
-                <img class="identifier-result-image" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Amanita_muscaria_2011_G1.JPG" alt="Mushroom identification result" />
-                <div class="identifier-result-copy">
-                    <h2 class="identifier-species">Species</h2>
-                    <p class="identifier-scientific-name">Scientific Name</p>
-                    <div class="identifier-safety-status">Poisonous</div>
+            <article class="identifier-result" data-result="mushroom-result">
+                <div class="identifier-result-grid">
+                    <img class="identifier-result-image" data-result-field="image" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Amanita_muscaria_2011_G1.JPG" alt="Mushroom identification result" />
+                    <div class="identifier-result-copy">
+                        <h2 class="identifier-species" data-result-field="commonName">Common name</h2>
+                        <p class="identifier-scientific-name" data-result-field="scientificName">Scientific name</p>
+                        <div class="identifier-safety-status" data-result-field="edibility">Edibility status</div>
+                    </div>
                 </div>
-            </div>
-            <div class="identifier-info">Info / Poison Control Number</div>
+                <div class="identifier-info">
+                    <h3 data-result-field="informationTitle">Information</h3>
+                    <p data-result-field="information">Information about this mushroom will appear here.</p>
+                    <p data-result-field="safetyInformation">Safety information will appear here.</p>
+                    <a data-result-field="poisonControlLink" href="#">Poison Control information</a>
+                </div>
+            </article>
         </section>
     </div>
 </div>
