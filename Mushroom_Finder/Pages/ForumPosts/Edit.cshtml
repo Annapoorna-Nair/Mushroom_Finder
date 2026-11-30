@@ -1,0 +1,131 @@
+@page "/ForumPosts/Edit/{id:int}"
+@model Mushroom_Finder.Pages.ForumPosts.EditModel
+@{
+    ViewData["Title"] = "Edit Post";
+}
+
+<div class="forum-create-page">
+    <section class="forum-create-card" aria-labelledby="editPostHeading">
+        <h1 id="editPostHeading">Edit Post</h1>
+        <p>Update your post content. Author and publish date are preserved.</p>
+
+        <form method="post" class="forum-create-form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <fieldset class="forum-category-picker">
+                <legend class="forum-category-picker-title">What would you like to do?</legend>
+                <span asp-validation-for="Input.Category" class="text-danger"></span>
+
+                <div class="forum-category-card-grid">
+                    @foreach (var category in Model.Categories)
+                    {
+                        var cardId = $"category-{category.Value.Replace(" ", "-").ToLowerInvariant()}";
+                        <label class="forum-category-card" for="@cardId">
+                            <input id="@cardId"
+                                   asp-for="Input.Category"
+                                   type="radio"
+                                   value="@category.Value"
+                                   data-title-placeholder="@(category.Value == EditModel.IdRequestCategory ? "What kind of mushroom is this?" : "An interesting discovery on my hike")"
+                                   data-body-placeholder="@(category.Value == EditModel.IdRequestCategory ? "Where did you find it? What does it look like? Describe any interesting features." : "Share where you found the mushroom and what made your discovery interesting.")" />
+                            <span class="forum-category-card-content">
+                                <span class="forum-category-indicator" aria-hidden="true"></span>
+                                <strong>@category.Label</strong>
+                                <span>@category.Description</span>
+                            </span>
+                        </label>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="forum-create-field">
+                <label asp-for="Input.Title"></label>
+                <input id="Input_Title" asp-for="Input.Title" class="forum-create-input" maxlength="300" />
+                <span asp-validation-for="Input.Title" class="text-danger"></span>
+            </div>
+
+            <div class="forum-create-field">
+                <label asp-for="Input.Body"></label>
+                <textarea id="Input_Body" asp-for="Input.Body" class="forum-create-input" rows="7" maxlength="4000"></textarea>
+                <span asp-validation-for="Input.Body" class="text-danger"></span>
+            </div>
+
+            <section class="forum-photo-placeholder" aria-labelledby="photoPlaceholderHeading" aria-disabled="true">
+                <div class="forum-photo-placeholder-header">
+                    <h3 id="photoPlaceholderHeading">Add a photo</h3>
+                    <span class="forum-photo-placeholder-optional">Optional</span>
+                </div>
+                <div class="forum-photo-placeholder-box" role="note" aria-label="Photo upload coming soon">
+                    <span class="forum-photo-placeholder-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <circle cx="9" cy="10" r="1.4"></circle>
+                            <path d="m21 15-4.6-4.6L8 18"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="forum-photo-placeholder-title">Photo upload</p>
+                        <p class="forum-photo-placeholder-subtitle">Coming soon.</p>
+                        <p class="forum-photo-placeholder-text">In a future update, you will be able to attach a mushroom photograph to your post.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="forum-create-note">
+                <span class="forum-create-note-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M12 21s8-3.8 8-9.4V5.8L12 3 4 5.8v5.8C4 17.2 12 21 12 21Z"></path>
+                        <path d="m8.6 12.2 2.1 2.1 4.6-4.7"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Explore safely.</h3>
+                    <p>Community suggestions do not confirm mushroom identification or edibility. Never use them to determine whether a mushroom is safe to eat.</p>
+                </div>
+            </div>
+
+            <div class="forum-create-actions forum-create-actions-right">
+                <a asp-page="/Forum" class="forum-create-cancel forum-create-cancel-outlined">Cancel</a>
+                <button type="submit" class="forum-create-submit">Save Changes</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const form = document.querySelector('.forum-create-form');
+            if (!form) {
+                return;
+            }
+
+            const categoryInputs = Array.from(form.querySelectorAll('input[name="Input.Category"]'));
+            const titleInput = document.getElementById('Input_Title');
+            const bodyInput = document.getElementById('Input_Body');
+
+            if (!titleInput || !bodyInput || categoryInputs.length === 0) {
+                return;
+            }
+
+            function updatePlaceholders() {
+                const selected = categoryInputs.find((input) => input.checked);
+                if (!selected) {
+                    return;
+                }
+
+                const titlePlaceholder = selected.getAttribute('data-title-placeholder') || '';
+                const bodyPlaceholder = selected.getAttribute('data-body-placeholder') || '';
+
+                titleInput.setAttribute('placeholder', titlePlaceholder);
+                bodyInput.setAttribute('placeholder', bodyPlaceholder);
+            }
+
+            categoryInputs.forEach((input) => {
+                input.addEventListener('change', updatePlaceholders);
+            });
+
+            updatePlaceholders();
+        })();
+    </script>
+}

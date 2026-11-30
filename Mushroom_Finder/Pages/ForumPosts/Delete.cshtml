@@ -1,0 +1,41 @@
+@page "/ForumPosts/Delete/{id:int}"
+@model Mushroom_Finder.Pages.ForumPosts.DeleteModel
+@{
+    ViewData["Title"] = "Delete Post";
+}
+
+<div class="forum-create-page">
+    <section class="forum-create-card" aria-labelledby="deletePostHeading">
+        <h1 id="deletePostHeading">Delete Post</h1>
+        <div class="forum-delete-warning">
+            <span class="forum-delete-warning-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 3.5 2.8 20h18.4L12 3.5Z"></path>
+                    <path d="M12 9v5"></path>
+                    <circle cx="12" cy="17" r="1"></circle>
+                </svg>
+            </span>
+            <div>
+                <h2>Permanent action.</h2>
+                <p>This action permanently deletes your post and cannot be undone.</p>
+            </div>
+        </div>
+
+        <article class="forum-delete-preview" aria-label="Post to be deleted">
+            <p class="forum-delete-meta">
+                <span class="forum-post-category @(Model.Post.Category == DeleteModel.IdRequestCategory ? "forum-category-id" : Model.Post.Category == DeleteModel.JustSharingCategory ? "forum-category-sharing" : "")">@DeleteModel.GetCategoryDisplayLabel(Model.Post.Category)</span>
+                <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+                <time datetime="@Model.Post.CreatedUtc.ToString("o")">@Model.Post.CreatedUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</time>
+            </p>
+            <h2>@Model.Post.Title</h2>
+            <p>@Model.Post.Body</p>
+        </article>
+
+        <form method="post" class="forum-create-form">
+            <div class="forum-create-actions forum-create-actions-right">
+                <a asp-page="/Forum" class="forum-create-cancel forum-create-cancel-outlined">Cancel</a>
+                <button type="submit" class="forum-create-submit forum-create-submit-danger">Delete Post</button>
+            </div>
+        </form>
+    </section>
+</div>

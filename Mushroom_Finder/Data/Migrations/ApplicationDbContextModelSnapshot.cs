@@ -224,6 +224,38 @@ namespace Mushroom_Finder.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Mushroom_Finder.Models.ForumComment", b =>
+                {
+                    b.Property<int>("ForumCommentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ForumCommentId"));
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset>("CreatedUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("ForumPostId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ForumCommentId");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ForumPostId");
+
+                    b.ToTable("ForumComments");
+                });
+
             modelBuilder.Entity("Mushroom_Finder.Models.ForumPost", b =>
                 {
                     b.Property<int>("ForumPostId")
@@ -423,6 +455,25 @@ namespace Mushroom_Finder.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Mushroom_Finder.Models.ForumComment", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Mushroom_Finder.Models.ForumPost", "ForumPost")
+                        .WithMany("Comments")
+                        .HasForeignKey("ForumPostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("ForumPost");
+                });
+
             modelBuilder.Entity("Mushroom_Finder.Models.ForumPost", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Author")
@@ -432,6 +483,11 @@ namespace Mushroom_Finder.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("Mushroom_Finder.Models.ForumPost", b =>
+                {
+                    b.Navigation("Comments");
                 });
 #pragma warning restore 612, 618
         }

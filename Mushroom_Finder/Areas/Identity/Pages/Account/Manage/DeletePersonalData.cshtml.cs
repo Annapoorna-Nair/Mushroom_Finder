@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Mushroom_Finder.Data;
 
 namespace Mushroom_Finder.Areas.Identity.Pages.Account.Manage;
 
@@ -12,15 +14,18 @@ public class DeletePersonalDataModel : PageModel
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
     private readonly ILogger<DeletePersonalDataModel> _logger;
+    private readonly ApplicationDbContext _dbContext;
 
     public DeletePersonalDataModel(
         UserManager<IdentityUser> userManager,
         SignInManager<IdentityUser> signInManager,
-        ILogger<DeletePersonalDataModel> logger)
+        ILogger<DeletePersonalDataModel> logger,
+        ApplicationDbContext dbContext)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _logger = logger;
+        _dbContext = dbContext;
     }
 
     [BindProperty]
@@ -62,11 +67,26 @@ public class DeletePersonalDataModel : PageModel
             return Page();
         }
 
+        await using var transaction = await _dbContext.Database.BeginTransactionAsync();
+
+        await _dbContext.ForumComments
+            .Where(comment => comment.AuthorId == user.Id)
+            .ExecuteDeleteAsync();
+
         var result = await _userManager.DeleteAsync(user);
         if (!result.Succeeded)
         {
-            throw new InvalidOperationException($"Unexpected error occurred deleting user with ID '{_userManager.GetUserId(User)}'.");
+            await transaction.RollbackAsync();
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return Page();
         }
+
+        await transaction.CommitAsync();
 
         await _signInManager.SignOutAsync();
 
