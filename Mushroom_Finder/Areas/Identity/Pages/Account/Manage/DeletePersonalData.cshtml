@@ -1,0 +1,51 @@
+@page
+@model DeletePersonalDataModel
+@{
+    ViewData["Title"] = "Delete Personal Data";
+}
+
+<div>
+    <h2 class="h5 mb-3">Delete Account</h2>
+    <p><strong>Warning:</strong> This permanently deletes your account and cannot be undone.</p>
+
+    <form method="post" class="mf-auth-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mf-validation-summary" role="alert"></div>
+
+        @if (Model.RequirePassword)
+        {
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="mf-label"></label>
+                <div class="mf-password-wrap">
+                    <input asp-for="Input.Password" class="form-control mf-input" type="password" autocomplete="current-password" placeholder="Enter your password" />
+                    <button type="button" class="mf-password-toggle" data-password-toggle data-target="Input_Password" aria-controls="Input_Password" aria-label="Show password">Show</button>
+                </div>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+        }
+
+        <button class="mf-btn-search" type="submit">Delete Account</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const toggles = document.querySelectorAll('[data-password-toggle]');
+            toggles.forEach((toggleButton) => {
+                toggleButton.addEventListener('click', () => {
+                    const targetId = toggleButton.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    if (!input) {
+                        return;
+                    }
+
+                    const isMasked = input.type === 'password';
+                    input.type = isMasked ? 'text' : 'password';
+                    toggleButton.textContent = isMasked ? 'Hide' : 'Show';
+                    toggleButton.setAttribute('aria-label', isMasked ? 'Hide password' : 'Show password');
+                });
+            });
+        })();
+    </script>
+}

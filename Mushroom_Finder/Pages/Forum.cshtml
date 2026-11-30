@@ -1,30 +1,103 @@
 @page "/Forum"
-@model Mushroom_Finder.Pages.Shared.ForumModel
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@model Mushroom_Finder.Pages.ForumModel
 @{
     ViewData["Title"] = "Community Forum";
-    ViewData["UseFluidContainer"] = true;
 }
 
-<main class="forum-page">
+<div class="forum-page">
+    <header class="forum-intro">
+        <div class="forum-intro-row">
+            <div>
+                <h1>Community Forum</h1>
+                <p>
+                    Found an interesting mushroom? Ask the community for help, share your discoveries, and learn from other mushroom enthusiasts.
+                </p>
+            </div>
+
+            <div class="forum-create-actions">
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a class="forum-action-button forum-action-button-primary" asp-page="/ForumPosts/Create">Create Post</a>
+                }
+                else
+                {
+                    <a class="forum-action-button forum-action-button-outline" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Page("/ForumPosts/Create")">Sign in to create a post</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="forum-status-message" role="status" aria-live="polite">
+            <span class="forum-status-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8.5 12.5l2.3 2.3 4.7-5.1"></path>
+                </svg>
+            </span>
+            <span>@Model.StatusMessage</span>
+        </div>
+    }
+
     <div class="forum-layout">
         <aside class="forum-sidebar" aria-label="Forum browsing information">
-            <h1>Community Forum</h1>
-            <p class="forum-description">
-                Browse identification requests and shared mushroom finds from the community.
-            </p>
+            <h2 class="forum-sidebar-heading">Explore the community.</h2>
+            <div class="forum-sidebar-card">
+                <nav class="forum-categories" aria-label="Post categories">
+                    <button type="button" class="forum-category forum-category-selected" data-category="@ForumModel.AllPostsCategory" aria-pressed="true">@ForumModel.GetCategoryDisplayLabel(ForumModel.AllPostsCategory)</button>
+                    <button type="button" class="forum-category" data-category="@ForumModel.IdRequestCategory" aria-pressed="false">@ForumModel.GetCategoryDisplayLabel(ForumModel.IdRequestCategory)</button>
+                    <button type="button" class="forum-category" data-category="@ForumModel.JustSharingCategory" aria-pressed="false">@ForumModel.GetCategoryDisplayLabel(ForumModel.JustSharingCategory)</button>
+                    @if (Model.IsAuthenticated)
+                    {
+                        <button type="button" class="forum-category" data-category="@ForumModel.MyPostsCategory" aria-pressed="false">@ForumModel.GetCategoryDisplayLabel(ForumModel.MyPostsCategory)</button>
+                    }
+                </nav>
 
-            <nav class="forum-categories" aria-label="Post categories">
-                <button type="button" class="forum-category forum-category-selected" data-category="All posts" aria-pressed="true">All posts</button>
-                <button type="button" class="forum-category" data-category="ID Request" aria-pressed="false">ID Request</button>
-                <button type="button" class="forum-category" data-category="Just Sharing" aria-pressed="false">Just Sharing</button>
-            </nav>
+                <div class="forum-location-guidance">
+                    <h2>Before you post.</h2>
 
-            <div class="forum-location-guidance">
-                <h2>Location guidance</h2>
-                <p>
-                    When relevant, put a general location in square brackets in the post title,
-                    for example <strong>[Pacific Northwest]</strong>. This is guidance, not a precise-location requirement.
-                </p>
+                    <div class="forum-tip-item">
+                        <span class="forum-tip-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M12 21s7-4.35 7-10a7 7 0 1 0-14 0c0 5.65 7 10 7 10Z"></path>
+                                <circle cx="12" cy="11" r="2.5"></circle>
+                            </svg>
+                        </span>
+                        <div class="forum-tip-copy">
+                            <h3>Where did you find it?</h3>
+                            <p>Share your general region, state, or surroundings. Avoid sharing exact addresses or personal information.</p>
+                        </div>
+                    </div>
+
+                    <div class="forum-tip-item">
+                        <span class="forum-tip-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <circle cx="11" cy="11" r="6"></circle>
+                                <path d="m20 20-4.2-4.2"></path>
+                            </svg>
+                        </span>
+                        <div class="forum-tip-copy">
+                            <h3>What did you notice?</h3>
+                            <p>Describe the mushroom's color, size, shape, and the environment where it was growing.</p>
+                        </div>
+                    </div>
+
+                    <div class="forum-tip-item">
+                        <span class="forum-tip-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M12 21s8-3.8 8-9.4V5.8L12 3 4 5.8v5.8C4 17.2 12 21 12 21Z"></path>
+                                <path d="m8.6 12.2 2.1 2.1 4.6-4.7"></path>
+                            </svg>
+                        </span>
+                        <div class="forum-tip-copy">
+                            <h3>Explore safely</h3>
+                            <p>Never eat a mushroom based on community suggestions.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </aside>
 
@@ -36,14 +109,23 @@
             <div class="forum-post-list">
                 @foreach (var post in Model.Posts)
                 {
-                    <article class="forum-post" data-post-category="@post.Category">
+                    <article class="forum-post" data-post-category="@post.Category" data-post-owned="@(post.IsOwnedByCurrentUser ? "true" : "false")">
                         <header class="forum-post-header">
-                            <span class="forum-post-category">@post.Category</span>
-                            <h2>@post.Title</h2>
+                            <span class="forum-post-category @(post.Category == ForumModel.IdRequestCategory ? "forum-category-id" : post.Category == ForumModel.JustSharingCategory ? "forum-category-sharing" : "")">@ForumModel.GetCategoryDisplayLabel(post.Category)</span>
+                            <div class="forum-post-title-row">
+                                <h2>@post.Title</h2>
+                                @if (post.IsOwnedByCurrentUser)
+                                {
+                                    <div class="forum-post-owner-actions">
+                                        <a class="forum-post-action-link" asp-page="/ForumPosts/Edit" asp-route-id="@post.ForumPostId">Edit</a>
+                                        <a class="forum-post-action-link forum-post-action-link-danger" asp-page="/ForumPosts/Delete" asp-route-id="@post.ForumPostId">Delete</a>
+                                    </div>
+                                }
+                            </div>
                             <p class="forum-post-meta">
                                 <span>@post.AuthorDisplayName</span>
                                 <span aria-hidden="true"> &middot; </span>
-                                <time>@post.DisplayDate</time>
+                                <time datetime="@post.CreatedUtc.ToString("o")">@post.DisplayDate</time>
                             </p>
                         </header>
 
@@ -51,10 +133,128 @@
 
                         @if (post.ShowSafetyDisclaimer)
                         {
-                            <p class="forum-safety-disclaimer">
-                                Community discussion does not verify species identification or edibility.
-                            </p>
+                            <div class="forum-safety-disclaimer">
+                                <span class="forum-safety-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M12 21s8-3.8 8-9.4V5.8L12 3 4 5.8v5.8C4 17.2 12 21 12 21Z"></path>
+                                        <path d="m8.6 12.2 2.1 2.1 4.6-4.7"></path>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Explore safely.</h3>
+                                    <p>Community suggestions do not confirm mushroom identification or edibility. Never use them to determine whether a mushroom is safe to eat.</p>
+                                </div>
+                            </div>
                         }
+
+                        <details class="forum-comments" @(Model.OpenPostId == post.ForumPostId ? "open" : null)>
+                            <summary class="forum-comments-summary">
+                                <span class="forum-comments-summary-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"></path>
+                                    </svg>
+                                </span>
+                                <span class="forum-comments-summary-label">Discussion (@post.CommentCount)</span>
+                                <span class="forum-comments-chevron" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </span>
+                            </summary>
+
+                            <div class="forum-comments-body">
+                                @if (post.CommentCount == 0)
+                                {
+                                    <p class="forum-comments-empty">No comments yet. Be the first to join the discussion.</p>
+                                }
+                                else
+                                {
+                                    <div class="forum-comment-list">
+                                        @foreach (var comment in post.Comments)
+                                        {
+                                            <article class="forum-comment-item">
+                                                <header class="forum-comment-header">
+                                                    <p class="forum-comment-meta">
+                                                        <span class="forum-comment-author">@comment.AuthorDisplayName</span>
+                                                        <span aria-hidden="true"> &middot; </span>
+                                                        <time datetime="@comment.CreatedUtc.ToString("o")">@comment.DisplayDate</time>
+                                                    </p>
+
+                                                    @if (comment.IsOwnedByCurrentUser && Model.EditingCommentId != comment.ForumCommentId)
+                                                    {
+                                                        <div class="forum-comment-owner-actions">
+                                                            <a asp-page="/Forum"
+                                                               asp-route-openPostId="@post.ForumPostId"
+                                                               asp-route-editCommentId="@comment.ForumCommentId"
+                                                               class="forum-post-action-link">Edit</a>
+                                                            <form method="post"
+                                                                  asp-page-handler="DeleteComment"
+                                                                  asp-route-forumPostId="@post.ForumPostId"
+                                                                  asp-route-commentId="@comment.ForumCommentId">
+                                                                <button type="submit" class="forum-post-action-link forum-post-action-link-danger">Delete</button>
+                                                            </form>
+                                                        </div>
+                                                    }
+                                                </header>
+
+                                                @if (Model.EditingCommentId == comment.ForumCommentId)
+                                                {
+                                                    <form method="post"
+                                                          asp-page-handler="SaveComment"
+                                                          asp-route-forumPostId="@post.ForumPostId"
+                                                          asp-route-commentId="@comment.ForumCommentId"
+                                                          class="forum-comment-form"
+                                                          novalidate>
+                                                        <label class="forum-comment-label" for="edit-comment-@comment.ForumCommentId">Edit comment</label>
+                                                        <textarea id="edit-comment-@comment.ForumCommentId" name="commentBody" class="forum-comment-input" maxlength="1000" rows="3">@Model.PendingEditCommentBody</textarea>
+                                                        @if (Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId == comment.ForumCommentId && !string.IsNullOrWhiteSpace(Model.ValidationMessage))
+                                                        {
+                                                            <p class="text-danger forum-comment-validation" role="alert">@Model.ValidationMessage</p>
+                                                        }
+                                                        <div class="forum-comment-actions">
+                                                            <a asp-page="/Forum" asp-route-openPostId="@post.ForumPostId" class="forum-post-action-link">Cancel</a>
+                                                            <button type="submit" class="forum-comment-submit">Save</button>
+                                                        </div>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <p class="forum-comment-body">@comment.Body</p>
+                                                }
+                                            </article>
+                                        }
+                                    </div>
+                                }
+
+                                @if (Model.IsAuthenticated)
+                                {
+                                    <form method="post"
+                                          asp-page-handler="AddComment"
+                                          asp-route-forumPostId="@post.ForumPostId"
+                                          class="forum-comment-form"
+                                          novalidate>
+                                        <label class="forum-comment-label" for="add-comment-@post.ForumPostId">Join the discussion</label>
+                                        <textarea id="add-comment-@post.ForumPostId" name="commentBody" class="forum-comment-input" maxlength="1000" rows="3" placeholder="Share your thoughts or ask a question...">@(Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId is null ? Model.PendingCommentBody : string.Empty)</textarea>
+                                        @if (Model.ValidationPostId == post.ForumPostId && Model.ValidationCommentId is null && !string.IsNullOrWhiteSpace(Model.ValidationMessage))
+                                        {
+                                            <p class="text-danger forum-comment-validation" role="alert">@Model.ValidationMessage</p>
+                                        }
+                                        <div class="forum-comment-actions forum-comment-actions-submit">
+                                            <button type="submit" class="forum-comment-submit">Post Comment</button>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <p class="forum-comment-signin">
+                                        <a asp-area="Identity"
+                                           asp-page="/Account/Login"
+                                           asp-route-returnUrl="@Url.Page("/Forum", new { openPostId = post.ForumPostId })"
+                                           class="forum-comment-signin-link">Sign in to join the discussion.</a>
+                                    </p>
+                                }
+                            </div>
+                        </details>
                     </article>
                 }
             </div>
@@ -63,26 +263,26 @@
             {
                 <div class="forum-empty-state" data-empty-state="full-feed">
                     <h2>No posts to show</h2>
-                    <p>There are no community posts available yet.</p>
+                    <p>Be the first to share a mushroom discovery!</p>
                 </div>
             }
             else
             {
                 <div class="forum-empty-state" data-empty-state="full-feed" hidden>
                     <h2>No posts to show</h2>
-                    <p>There are no community posts available yet.</p>
+                    <p>Be the first to share a mushroom discovery!</p>
                 </div>
             }
 
             <div class="forum-empty-state" data-empty-state="category" hidden>
                 <h2>No matching posts</h2>
-                <p data-empty-category-message>No posts are available in this category.</p>
-                <button type="button" class="forum-category forum-reset-category" data-category="All posts">All posts</button>
+                <p data-empty-category-message>No posts in this category yet.</p>
+                <button type="button" class="forum-category forum-reset-category" data-category="@ForumModel.AllPostsCategory">@ForumModel.GetCategoryDisplayLabel(ForumModel.AllPostsCategory)</button>
             </div>
         </section>
     </div>
-</main>
+</div>
 
 @section Scripts {
     <script src="~/js/forum.js" asp-append-version="true"></script>
-}﻿
+}
