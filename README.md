@@ -144,8 +144,6 @@ The Cincy Events integration connects to another student group's JSON service, a
 - Display available community events in a human-readable format.
 - Provide access to local community activities within the Explore feature.
 
-**API:** [Cincy Events](https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events)
-
 **Page:** `/Explore`
 
 ### User Authentication
@@ -160,8 +158,6 @@ The application uses ASP.NET Core Identity to provide user registration, authent
 - Sign out securely.
 - Restrict post and comment management to authorized users.
 - Protect private account information from public community displays.
-
-User accounts and authentication information are persisted in SQL Server.
 
 ### Account Management
 
@@ -239,12 +235,12 @@ The project uses publicly available mushroom datasets and external information s
 
 - [Edible and Poisonous Mushroom Classification](https://www.kaggle.com/datasets/benedictusjason/edible-and-poisonous-mushroom-classification)
 - [12 Mushroom Species Dataset](https://www.kaggle.com/datasets/mdhasanahmad/12-mushroom-species-dataset?resource=download)
-- [Cincy Events (Fellow Student Group)](https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events)
 
 ### External Services
 
 - [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/)
 - [Open-Meteo](https://open-meteo.com/)
+- [Cincy Events (Fellow Student Group)](https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events)
 
 ### Image Attribution
 
