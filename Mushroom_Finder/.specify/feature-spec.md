@@ -1,168 +1,144 @@
-# Feature Specification: Mushroom Identifier
+# Feature Specification: Azure-Only Identification Submission Persistence
 
-**Feature Branch**: `001-mushroom-identifier`
+**Feature Branch**: `002-azure-identification-persistence`
 **Created**: 2026-11-23
 **Status**: Draft
-**Input**: User description: "Create a web application that allows users to identify mushrooms by selecting color, location, cap shape, height, and width characteristics. Display the questions on the left and identification results on the right. Store the submitted information in memory for the current user. The application must run locally in Visual Studio 2026 and be deployable to Azure."
+**Input**: User description: "When a user enters all characteristics on the identification page and submits the form, persist the submission to a database only when the application is running in Azure."
 
 ## User Scenarios & Testing
 
-### User Story 1 - Submit Mushroom Characteristics (Priority: P1)
+### User Story 1 - Submit Identification Characteristics (Priority: P1)
 
-As a user, I want to describe a mushroom using its observable characteristics so that the application can identify likely matching mushrooms.
+As a user, I want to submit all mushroom characteristics so that the application can evaluate my identification request and show the result in the existing results section.
 
-**Why this priority**: Collecting the initial characteristics is required for every identification attempt.
+**Why this priority**: The submitted characteristics are the source data required for identification and, in Azure, persistence.
 
-**Independent Test**: A user can open the Identifier page, select valid values for every initial characteristic, submit the form, and verify that the application processes the submission.
-
-**Acceptance Scenarios**:
-
-1. **Given** the Identifier page is displayed, **When** the user views the form, **Then** the form displays controls for color, location, cap shape, height, and width.
-2. **Given** the user is completing the form, **When** the user selects one or two colors, **Then** the selected colors are shown as the current color choices.
-3. **Given** the user has selected valid values for every initial characteristic, **When** the user submits the form, **Then** the application evaluates the submitted characteristics.
-4. **Given** the user has not selected a required characteristic, **When** the user submits the form, **Then** the application displays a clear validation message identifying the missing selection.
-
----
-
-### User Story 2 - Provide Additional Characteristics for Ambiguous Results (Priority: P1)
-
-As a user, I want to provide additional mushroom characteristics when the initial answers identify two or more possible mushrooms so that the application can narrow the results.
-
-**Why this priority**: Additional characteristics are necessary when the initial identification is ambiguous.
-
-**Independent Test**: A test dataset can be configured so that the initial submission produces two or more candidates. The user can then complete the additional fields and submit them for refined identification.
+**Independent Test**: Complete every required identification field, submit the form, and verify that the existing results section receives the submitted request for processing.
 
 **Acceptance Scenarios**:
 
-1. **Given** the user has submitted valid characteristics, **When** matching results are available, **Then** the results are displayed on the right side of the page.
-2. **Given** the submitted characteristics do not match a known mushroom, **When** the identification is completed, **Then** the results area displays a clear no-match message.
-3. **Given** the results are displayed, **When** the user reviews them, **Then** the selected characteristics remain visible on the left side of the page.
-4. **Given** the page is viewed on a narrow screen, **When** the form and results are displayed, **Then** the content remains usable and the two areas may stack vertically without loss of functionality.
+1. **Given** the identification page is displayed, **When** the user enters valid values for color, habitat, height, width, cap shape, gills, and stem shape, **Then** the application accepts the submission.
+2. **Given** the user has not completed one or more required characteristics, **When** the user submits the form, **Then** the application displays validation feedback and does not persist the submission.
+3. **Given** the user selects more than the allowed number of colors, **When** the user submits the form, **Then** the application rejects the submission and displays a clear validation message.
+4. **Given** a valid submission is accepted, **When** identification processing completes, **Then** the existing results section displays the corresponding result structure.
 
 ---
 
-### User Story 3 - Preserve the Current User's Submission (Priority: P2)
+### User Story 2 - Persist Valid Submissions in Azure (Priority: P1)
 
-As a user, I want my submitted characteristics to remain available during my session so that I can review or resubmit them without losing my selections.
+As the application owner, I want valid identification submissions stored in a database when the application runs in Azure so that submitted observations can be retained for later use.
 
-**Why this priority**: Preserving the submission supports comparison and correction while keeping the first version of the application simple.
+**Why this priority**: Azure persistence is the requested feature and must occur only in the Azure deployment environment.
 
-**Independent Test**: A user can submit characteristics, reload or revisit the Identifier page during the same active session, and verify that the latest submission is available to the application for that user.
+**Independent Test**: Run the application in an Azure-designated environment, submit a valid form, and verify that exactly one corresponding record is stored in the configured database.
 
 **Acceptance Scenarios**:
 
-1. **Given** the user has submitted valid characteristics, **When** the user revisits the Identifier page during the same active session, **Then** the latest submitted characteristics remain associated with that user.
-2. **Given** the user submits a new set of characteristics, **When** the submission succeeds, **Then** the new values replace the user's previous in-memory submission.
-3. **Given** the application restarts or the user's session expires, **When** the user returns to the Identifier page, **Then** the previous in-memory submission is no longer required to be available.
+1. **Given** the application is running in Azure with a valid database configuration, **When** a user submits a valid completed identification form, **Then** the application stores the submitted characteristics in the database.
+2. **Given** the application is running in Azure, **When** an invalid or incomplete form is submitted, **Then** no database record is created.
+3. **Given** the user submits the same valid form twice, **When** both submissions are accepted, **Then** each intentional submission is represented according to the persistence policy defined in the implementation plan.
+4. **Given** a valid Azure submission is stored, **When** the operation completes, **Then** the user can continue to view the identification result without seeing database implementation details.
 
 ---
 
-### Edge Cases
+### User Story 3 - Avoid Persistence Outside Azure (Priority: P1)
 
-- The user selects no colors.
-- The user selects more than two colors.
-- The user selects duplicate colors.
-- The user submits the form with one or more required fields missing.
-- A submitted value is not one of the supported options.
-- The submitted characteristics produce no matching mushroom.
-- The user submits the same characteristics multiple times.
-- The user opens the Identifier page in separate browser sessions.
-- The in-memory data is unavailable after an application restart, deployment, or process recycle.
-- The application is deployed to multiple Azure instances and a subsequent request is handled by a different instance.
-- The user accesses the page from a narrow viewport or keyboard-only navigation.
-- An unexpected identification or storage error occurs.
+As a developer, I want local and non-Azure executions to avoid database persistence so that development and testing do not create production-style submission records.
+
+**Why this priority**: The requirement explicitly limits persistence to Azure.
+
+**Independent Test**: Run the application locally, submit a valid form, and verify that no database write is attempted while the identification workflow remains usable.
+
+**Acceptance Scenarios**:
+
+1. **Given** the application is running locally, **When** a user submits a valid completed form, **Then** the application processes the request without writing the submission to the database.
+2. **Given** the application is running in a non-Azure environment, **When** a user submits a valid form, **Then** persistence remains disabled unless the environment is explicitly recognized as Azure.
+3. **Given** persistence is disabled because the application is not running in Azure, **When** identification completes, **Then** the results section behaves normally.
+
+---
+
+### User Story 4 - Handle Persistence Failures Safely (Priority: P2)
+
+As a user, I want a clear and safe response if Azure persistence fails so that I understand whether my submission was processed without seeing technical details.
+
+**Why this priority**: Database connectivity and configuration failures must not expose sensitive infrastructure information or cause an unhandled request failure.
+
+**Independent Test**: Simulate an unavailable or misconfigured Azure database and submit a valid form. Verify safe error handling and appropriate diagnostic logging.
+
+**Acceptance Scenarios**:
+
+1. **Given** the application is running in Azure and the database is unavailable, **When** a valid form is submitted, **Then** the application handles the failure without exposing a connection string, exception details, or other sensitive configuration.
+2. **Given** an Azure persistence failure occurs, **When** the request is handled, **Then** the application records an actionable diagnostic event without recording unnecessary user-sensitive data.
+3. **Given** persistence fails, **When** the user receives feedback, **Then** the message clearly indicates that the submission could not be saved and provides a safe next step.
+
+## Edge Cases
+
+- The user submits an incomplete form.
+- The user selects zero, one, two, or more than two colors.
+- A submitted value is not one of the supported form options.
+- The user submits the form more than once.
+- The application runs locally with a database connection string present.
+- The application runs in Azure without a database connection string.
+- The Azure database is unavailable or rejects the write.
+- The environment name is misleading or manually changed.
+- The application is deployed to multiple Azure instances.
+- A request is interrupted during persistence.
+- A duplicate submission is retried after a transient database failure.
+- The user is anonymous or authenticated when the submission is made.
+- A submitted characteristic contains unexpected or malicious input.
 
 ## Requirements
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST provide an Identifier page for submitting mushroom characteristics.
-- **FR-002**: The Identifier page MUST provide a color control that allows the user to select a minimum of one and a maximum of two colors.
-- **FR-003**: The supported color options MUST be:
-  - Red
-  - Orange
-  - Yellow
-  - Green
-  - Blue
-  - Purple
-  - Pink
-  - White
-  - Brown
-  - Black
-  - Gray
-- **FR-004**: The Identifier page MUST provide a location control that allows exactly one selection.
-- **FR-005**: The supported location options MUST be:
-  - On a tree
-  - On the ground
-  - On a tree root
-  - On a dead tree
-- **FR-006**: The Identifier page MUST provide a cap shape control that allows exactly one selection.
-- **FR-007**: The supported cap shape options MUST be:
-  - Funnel
-  - Cone
-  - Bell
-  - Half-egg
-  - Round
-  - Flat
-  - Central knob
-  - Depression
-- **FR-008**: The Identifier page MUST provide a height control that allows exactly one selection.
-- **FR-009**: The supported height options MUST be:
-  - Tall
-  - Short
-  - Medium
-- **FR-010**: The Identifier page MUST provide a width control that allows exactly one selection.
-- **FR-011**: The supported width options MUST be:
-  - Thin
-  - Wide
-  - Medium
-- **FR-012**: The system MUST validate all submitted values against the supported option lists.
-- **FR-013**: The system MUST reject submissions that contain fewer than one or more than two colors.
-- **FR-014**: The system MUST reject submissions missing a location, cap shape, height, or width.
-- **FR-015**: The system MUST display clear, user-readable validation messages for invalid or incomplete submissions.
-- **FR-016**: The system MUST process a valid submission to determine matching mushroom results.
-- **FR-017**: The system MUST display the identification results on the right side of the Identifier page when the page has sufficient display width.
-- **FR-018**: The system MUST display the submitted questions and selection controls on the left side of the Identifier page when the page has sufficient display width.
-- **FR-019**: The system MUST display a clear no-match message when no mushroom matches the submitted characteristics.
-- **FR-020**: The system MUST preserve the submitted characteristics in memory for the current user during the active session.
-- **FR-021**: The system MUST associate in-memory submitted characteristics with the correct user session and MUST NOT expose one user's submission to another user.
-- **FR-022**: The system MUST replace the current user's previous in-memory submission when a new valid submission is made.
-- **FR-023**: The system MUST NOT require in-memory submissions to survive an application restart, process recycle, deployment, or session expiration.
-- **FR-024**: The page MUST support keyboard navigation and provide labels or equivalent accessible names for all form controls.
-- **FR-025**: The page MUST remain usable on desktop and narrow-screen layouts.
-- **FR-026**: The application MUST provide a safe and understandable error message if identification processing fails.
-- **FR-027**: The application MUST be runnable locally in Visual Studio 2026.
-- **FR-028**: The application MUST be deployable and runnable in Azure without requiring changes to the user-facing identification workflow.
+- **FR-001**: The system MUST provide the existing identification form for color, habitat/location, height, width, cap shape, gills, and stem shape.
+- **FR-002**: The system MUST validate all required characteristics before processing or persisting a submission.
+- **FR-003**: The system MUST enforce the existing color-selection rule of no fewer than one and no more than two colors.
+- **FR-004**: The system MUST process valid submissions for the existing identification results section.
+- **FR-005**: The system MUST determine whether database persistence is enabled using an explicit, reliable Azure environment configuration rather than a user-controlled request value.
+- **FR-006**: The system MUST persist a valid, completed identification submission only when the application is running in the approved Azure environment.
+- **FR-007**: The system MUST NOT write identification submissions to the database during local development or other non-Azure execution.
+- **FR-008**: The system MUST NOT persist invalid, incomplete, or rejected submissions.
+- **FR-009**: The persisted record MUST include all submitted identification characteristics.
+- **FR-010**: The persisted record MUST include a server-generated submission identifier and creation timestamp.
+- **FR-011**: The system MUST use the configured database connection for Azure persistence and MUST NOT store connection strings or secrets in source control.
+- **FR-012**: The system MUST use asynchronous database operations for persistence.
+- **FR-013**: The system MUST handle database failures without exposing connection strings, SQL details, stack traces, or other sensitive infrastructure information to users.
+- **FR-014**: The system MUST record sufficient structured diagnostics for persistence failures without logging unnecessary sensitive user data.
+- **FR-015**: The system MUST display a clear user-facing message when an Azure persistence operation fails.
+- **FR-016**: The system MUST preserve the existing result-page structure for image, common name, scientific name, information, safety information, edibility status, and Poison Control content.
+- **FR-017**: The system MUST prevent user-provided values from controlling whether Azure persistence is enabled.
+- **FR-018**: The system MUST remain runnable locally without requiring Azure-only persistence configuration.
+- **FR-019**: The system MUST support deployment to Azure using the project's documented .NET 8 Razor Pages deployment process.
 
 ### Key Entities
 
-- **MushroomCharacteristics**: The user's submitted observations, consisting of one or two colors, one location, one cap shape, one height, and one width.
-- **MushroomMatch**: A mushroom identification result associated with a set of supported characteristics. It includes the mushroom's display name and any user-facing identification information defined by the application.
-- **IdentificationResult**: The result of comparing submitted characteristics against available mushroom matches. It may contain one or more matching mushrooms or a no-match state.
-- **UserSessionSubmission**: The latest `MushroomCharacteristics` submission held in memory for a user's active session.
+- **IdentificationSubmission**: A completed user submission containing all identification characteristics and server-managed metadata.
+- **MushroomCharacteristics**: The submitted observations, including one or two colors, habitat/location, height, width, cap shape, gills, and stem shape.
+- **SubmissionPersistenceContext**: The environment and configuration context used to determine whether the submission may be written to the database.
+- **IdentificationResult**: The existing result structure used to display the matched mushroom information.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
-- **SC-001**: A user can complete and submit all required characteristics in no more than two minutes without assistance.
-- **SC-002**: At least 95% of valid submissions display an identification result or no-match message within two seconds under normal local operating conditions.
-- **SC-003**: 100% of submitted values are validated against the supported option lists before identification processing.
-- **SC-004**: 100% of valid submissions display the questions on the left and the results on the right on supported desktop layouts.
-- **SC-005**: 100% of required controls provide an accessible label and an actionable validation message when invalid.
-- **SC-006**: A user's in-memory submission is never displayed as another user's submission during the same application execution.
-- **SC-007**: The application can be started locally in Visual Studio 2026 and deployed to Azure using the project's documented deployment process.
-- **SC-008**: The identification workflow remains usable when the page is viewed on a narrow screen or operated using keyboard navigation.
+- **SC-001**: 100% of valid completed submissions made in the approved Azure environment create a corresponding database record unless a database failure is reported.
+- **SC-002**: 100% of invalid or incomplete submissions create no database records.
+- **SC-003**: 100% of valid local and non-Azure submissions create no database records.
+- **SC-004**: 100% of persisted records contain all submitted identification characteristics, a server-generated identifier, and a creation timestamp.
+- **SC-005**: 100% of simulated persistence failures produce safe user feedback and structured diagnostic logging.
+- **SC-006**: At least 95% of valid submissions display the existing identification result or a safe persistence-status message within two seconds under normal operating conditions.
+- **SC-007**: The application can run locally without Azure persistence configuration and can be deployed to Azure with persistence enabled through environment configuration.
 
 ## Assumptions
 
-- The first version uses an anonymous active browser session to identify the current user; a registration or sign-in workflow is out of scope unless separately specified.
-- "Stored in memory" means the latest valid submission is held only for the active user session and is not required to survive application restart, process recycle, deployment, or session expiration.
-- The initial identification data source and matching rules will be defined during planning. This specification does not prescribe a particular storage technology or matching algorithm.
-- Results will be based on matching the submitted characteristics against the application's available mushroom data.
-- The first version does not require image upload or image-recognition functionality.
-- The first version does not provide medical, legal, or food-safety advice. Identification results must not be presented as a guarantee that a mushroom is safe to consume.
-- Azure deployment configuration, hosting tier, scaling strategy, and production monitoring will be defined during planning.
-- If Azure deployment uses multiple application instances, session affinity or another approved session-scoped approach may be required to preserve in-memory submissions.
-- The existing .NET 8 Razor Pages project remains the application host.
-- The feature will follow the project constitution, including code quality, testing, accessibility, performance, and security requirements.
+- The existing .NET 8 ASP.NET Core Razor Pages application remains the host for this feature.
+- The project will use its established Entity Framework Core architecture unless the implementation plan identifies a justified alternative.
+- Azure database type, schema migration strategy, retention period, and indexing strategy will be finalized during planning.
+- Persistence is for completed identification submissions, not raw keystrokes or incomplete form state.
+- The approved Azure environment will be identified through deployment configuration controlled by the application owner.
+- Local development may still use the existing database for unrelated application features, but this feature MUST NOT write identification submissions locally.
+- Authentication requirements for associating submissions with a named user are not specified; the implementation plan MUST define whether an optional authenticated-user identifier or anonymous session identifier is stored.
+- The result data source and matching algorithm are outside the scope of this feature.
+- Database retention, deletion, export, and user-data privacy requirements require confirmation during planning.
+- The feature will comply with the project constitution's testing, security, performance, accessibility, and maintainability requirements.

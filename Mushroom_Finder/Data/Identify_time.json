@@ -1,0 +1,720 @@
+[
+  {
+    "scientificName": "Amanita muscaria",
+    "slug": "amanita-muscaria",
+    "imageUrl": "/images/mushrooms/amanita-muscaria.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Pacific Northwest",
+      "West Coast"
+    ],
+    "states": [
+      "California",
+      "Ohio",
+      "Oregon",
+      "Pennsylvania",
+      "Washington"
+    ],
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Winter"
+    ],
+    "author": "Holger Krisp",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Holleday",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/14614519",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "attributionText": "Photo by Holger Krisp, via Wikimedia Commons (CC BY 3.0)",
+    "commonName": "Fly Agaric",
+    "edibility": "poisonous",
+    "averageWidth": "wide",
+    "capShape": "convex, flat",
+    "color": "red, orange",
+    "gillAttachment": "free",
+    "averageHeight": "tall",
+    "stemRootType": "swollen",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Amanita citrina",
+    "slug": "amanita-citrina",
+    "imageUrl": "/images/mushrooms/amanita-citrina.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Andreas Gminder (mollisia)",
+    "authorUrl": "https://mushroomobserver.org/observer/show_user/1289",
+    "source": "Mushroom Observer / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/17398958",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Andreas Gminder (mollisia), via Mushroom Observer / Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "False Death Cap",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "convex",
+    "color": "white, yellow",
+    "gillAttachment": "free",
+    "averageHeight": "small",
+    "stemRootType": "bulbous",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Lepista saeva",
+    "slug": "lepista-saeva",
+    "imageUrl": "/images/mushrooms/lepista-saeva.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Pacific Northwest"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Gerhard Koller (Gerhard)",
+    "authorUrl": "https://mushroomobserver.org/observer/show_user/1093",
+    "source": "Mushroom Observer / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009-04-22_Lepista_saeva_(Fr.)_P.D._Orton_41666.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Gerhard Koller (Gerhard), via Mushroom Observer / Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Field Blewit",
+    "edibility": "edible",
+    "information": "Contains mild hemolysins that cause gastrointestinal upset if eaten raw. Clean off soil and pine needles thoroughly, discard any tough or waterlogged stems, and cook completely—such as sautéing or simmering for at least 15 minutes—before eating.",
+    "averageWidth": "medium",
+    "capShape": "convex, flat, sunken",
+    "color": "gray, brown",
+    "gillAttachment": "sinuate",
+    "averageHeight": "medium",
+    "stemRootType": "bulbous",
+    "habitat": "grass, woods"
+  },
+  {
+    "scientificName": "Clitocybe nebularis",
+    "slug": "clitocybe-nebularis",
+    "imageUrl": "/images/mushrooms/clitocybe-nebularis.jpg",
+    "regions": [
+      "Pacific Northwest"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Archenzo (derivative work: Ak ccm)",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Archenzo",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/14917294",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Archenzo (derivative work: Ak ccm), via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Clouded Agaric",
+    "edibility": "edible",
+    "information": "Can cause digestive distress in sensitive individuals and is toxic raw. Parboil in boiling water for 10 to 15 minutes, discard the cooking water, and then thoroughly sauté or fry the caps before consuming a small test portion first.",
+    "averageWidth": "wide",
+    "capShape": "convex, flat, sunken",
+    "color": "gray, brown",
+    "gillAttachment": "adnate, decurrent",
+    "averageHeight": "medium",
+    "stemRootType": "swollen",
+    "habitat": "leaves, woods"
+  },
+  {
+    "scientificName": "Ampulloclitocybe clavipes",
+    "slug": "ampulloclitocybe-clavipes",
+    "imageUrl": "/images/mushrooms/ampulloclitocybe-clavipes.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast"
+    ],
+    "states": [
+      "Connecticut",
+      "Michigan",
+      "Pennsylvania",
+      "Vermont"
+    ],
+    "seasons": [
+      "Fall"
+    ],
+    "author": "Hamilton (ham)",
+    "authorUrl": "https://mushroomobserver.org/observer/show_user/2206",
+    "source": "Mushroom Observer / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29553464",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Hamilton (ham), via Mushroom Observer / Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Club-footed Funnel Cap",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "convex, flat",
+    "color": "gray, brown",
+    "gillAttachment": "decurrent",
+    "averageHeight": "small",
+    "stemRootType": "bulbous",
+    "habitat": "leaves, woods"
+  },
+  {
+    "scientificName": "Gymnopus dryophilus",
+    "slug": "gymnopus-dryophilus",
+    "imageUrl": "/images/mushrooms/gymnopus-dryophilus.jpg",
+    "regions": [
+      "Midwest",
+      "Mountain West",
+      "Northeast",
+      "Pacific Northwest",
+      "Southeast"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "User:Strobilomyces",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Strobilomyces",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1235165",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionText": "Photo by User:Strobilomyces, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Russet Tough Shank",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "flat",
+    "color": "brown, beige",
+    "gillAttachment": "adnexed",
+    "averageHeight": "small",
+    "stemRootType": "bulbous",
+    "habitat": "leaves, woods"
+  },
+  {
+    "scientificName": "Rhodocollybia maculata",
+    "slug": "rhodocollybia-maculata",
+    "imageUrl": "/images/mushrooms/rhodocollybia-maculata.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Southeast"
+    ],
+    "states": [
+      "Georgia",
+      "Michigan",
+      "New Hampshire",
+      "New York",
+      "Rhode Island"
+    ],
+    "seasons": [
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "author": "vjp",
+    "authorUrl": "https://mushroomobserver.org/observer/show_user/1325",
+    "source": "Mushroom Observer / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20939169",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by vjp, via Mushroom Observer / Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Spotted Tough Shank",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex, flat",
+    "color": "white, brown",
+    "gillAttachment": "adnexed",
+    "averageHeight": "medium",
+    "stemRootType": "rooted",
+    "habitat": "woods, moorland"
+  },
+  {
+    "scientificName": "Xerula radicata",
+    "slug": "xerula-radicata",
+    "imageUrl": "/images/mushrooms/xerula-radicata.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Southeast"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Lukas Riebling",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xerula_radicata.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionText": "Photo by Lukas Riebling, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Rooting Shank",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex, flat",
+    "color": "brown, red",
+    "gillAttachment": "adnexed",
+    "averageHeight": "tall",
+    "stemRootType": "rooted",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Tricholoma saponaceum",
+    "slug": "tricholoma-saponaceum",
+    "imageUrl": "/images/mushrooms/tricholoma-saponaceum.jpg",
+    "regions": [
+      "Pacific Northwest",
+      "Southwest"
+    ],
+    "states": [
+      "Arizona",
+      "Oregon",
+      "Washington"
+    ],
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "author": "Jerzy Opioła",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Selso",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/21233525",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Jerzy Opioła, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Soap-scented Tricholoma",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "convex",
+    "color": "gray, green, brown",
+    "gillAttachment": "sinuate",
+    "averageHeight": "small",
+    "stemRootType": "rooted",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Melanoleuca melaleuca",
+    "slug": "melanoleuca-melaleuca",
+    "imageUrl": "/images/mushrooms/melanoleuca-melaleuca.jpg",
+    "regions": [
+      "West Coast"
+    ],
+    "states": [
+      "California"
+    ],
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "author": "Jerzy Opioła",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Selso",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22775969",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Jerzy Opioła, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Changeable Melanoleuca",
+    "edibility": "edible",
+    "information": "Mild-flavored but easily confused with toxic Entoloma species—verify a white spore print before preparing. Trim away fibrous stems, brush clean, and cook thoroughly over medium heat for 10 to 15 minutes until tender.",
+    "averageWidth": "medium",
+    "capShape": "flat",
+    "color": "brown",
+    "gillAttachment": "sinuate",
+    "averageHeight": "small",
+    "stemRootType": "bulbous",
+    "habitat": "grasses, leaves, meadows, woods"
+  },
+  {
+    "scientificName": "Russula emetica",
+    "slug": "russula-emetica",
+    "imageUrl": "/images/mushrooms/russula-emetica.jpg",
+    "regions": [
+      "Northeast"
+    ],
+    "states": [
+      "New Jersey"
+    ],
+    "seasons": [
+      "Fall"
+    ],
+    "author": "Dohduhdah",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Dohduhdah",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4863351",
+    "license": "Public Domain",
+    "licenseUrl": null,
+    "attributionText": "Photo by Dohduhdah, via Wikimedia Commons (Public Domain)",
+    "commonName": "The Sickener",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex, flat",
+    "color": "red",
+    "gillAttachment": "adnexed",
+    "averageHeight": "small",
+    "stemRootType": "bulbous",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Agaricus bitorquis",
+    "slug": "agaricus-bitorquis",
+    "imageUrl": "/images/mushrooms/agaricus-bitorquis.jpg",
+    "regions": [
+      "Southwest"
+    ],
+    "states": [
+      "Arizona"
+    ],
+    "seasons": [
+      "Spring"
+    ],
+    "author": "Nathan Wilson",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2998250",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Nathan Wilson, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Spring Agaric",
+    "edibility": "edible",
+    "information": "Often fruits in urban soils and roadsides where it can accumulate heavy metals or pollutants—harvest only from clean areas. Brush off grit without soaking, slice, and cook thoroughly at high heat for at least 10 minutes to break down natural agaritine.",
+    "averageWidth": "small",
+    "capShape": "convex",
+    "color": "brown, white",
+    "gillAttachment": "adnexed",
+    "averageHeight": "medium",
+    "stemRootType": "bulbous",
+    "habitat": "grasses, woods"
+  },
+  {
+    "scientificName": "Cortinarius armillatus",
+    "slug": "cortinarius-armillatus",
+    "imageUrl": "/images/mushrooms/cortinarius-armillatus.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast"
+    ],
+    "states": [
+      "Michigan",
+      "Pennsylvania",
+      "Vermont"
+    ],
+    "seasons": [
+      "Fall"
+    ],
+    "author": "James Lindsey",
+    "authorUrl": "http://popgen.unimaas.nl/~jlindsey/commanster.html",
+    "source": "Ecology of Commanster / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3565745",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by James Lindsey (Ecology of Commanster), via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Red-banded Cortinarius",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex",
+    "color": "brown",
+    "gillAttachment": "adnate",
+    "averageHeight": "medium",
+    "stemRootType": "swollen",
+    "habitat": "woods, moorland"
+  },
+  {
+    "scientificName": "Cortinarius violaceus",
+    "slug": "cortinarius-violaceus",
+    "imageUrl": "/images/mushrooms/cortinarius-violaceus.jpg",
+    "regions": [
+      "Midwest",
+      "Pacific Northwest"
+    ],
+    "states": [
+      "Michigan",
+      "Oregon"
+    ],
+    "seasons": [
+      "Fall"
+    ],
+    "author": "Dan Molter (shroomydan)",
+    "authorUrl": "https://mushroomobserver.org/observer/show_user/439",
+    "source": "Mushroom Observer / Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20465238",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Dan Molter (shroomydan), via Mushroom Observer / Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Purple Cortinarius",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex",
+    "color": "gray, purple, brown",
+    "gillAttachment": "adnexed",
+    "averageHeight": "medium",
+    "stemRootType": "swollen",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Gymnopilus junonius",
+    "slug": "gymnopilus-junonius",
+    "imageUrl": "/images/mushrooms/gymnopilus-junonius.jpg",
+    "regions": [
+      "Northeast",
+      "West Coast"
+    ],
+    "states": [
+      "California",
+      "Vermont"
+    ],
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "author": "Jean-Pol GRANDMONT",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Jean-Pol_GRANDMONT",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3246907",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "attributionText": "Photo by Jean-Pol GRANDMONT, via Wikimedia Commons (CC BY 3.0)",
+    "commonName": "Spectacular Gymnopile",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex",
+    "color": "yellow, orange",
+    "gillAttachment": "adnate",
+    "averageHeight": "tall",
+    "stemRootType": "rooted",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Agaricus arvensis",
+    "slug": "agaricus-arvensis",
+    "imageUrl": "/images/mushrooms/agaricus-arvensis.jpg",
+    "regions": [
+      "Midwest",
+      "Mountain West",
+      "Northeast",
+      "Pacific Northwest",
+      "Southeast"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Salix",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4826177",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionText": "Photo by Salix, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Horse Mushroom",
+    "edibility": "edible",
+    "information": "Can bioaccumulate cadmium from contaminated soils and must be distinguished from yellow-staining toxic Agaricus species. Wipe clean with a damp cloth, trim the stem base, and cook thoroughly at high heat for at least 10 minutes to neutralize heat-sensitive hydrazines.",
+    "averageWidth": "wide",
+    "capShape": "spherical, convex, flat",
+    "color": "white, brown",
+    "gillAttachment": "free",
+    "averageHeight": "medium",
+    "stemRootType": "swollen",
+    "habitat": "meadow"
+  },
+  {
+    "scientificName": "Neoboletus luridiformis",
+    "slug": "neoboletus-luridiformis",
+    "imageUrl": "/images/mushrooms/neoboletus-luridiformis.jpg",
+    "regions": [
+      "Pacific Northwest"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Jean-Pol GRANDMONT",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Jean-Pol_GRANDMONT",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3244286",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "attributionText": "Photo by Jean-Pol GRANDMONT, via Wikimedia Commons (CC BY 3.0)",
+    "commonName": "Dotted-stemmed Bolete",
+    "edibility": "poisonous",
+    "averageWidth": "wide",
+    "capShape": "convex",
+    "color": "brown",
+    "gillAttachment": "pores",
+    "averageHeight": "medium",
+    "stemRootType": "club",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Tylopilus felleus",
+    "slug": "tylopilus-felleus",
+    "imageUrl": "/images/mushrooms/tylopilus-felleus.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Southeast"
+    ],
+    "states": [
+      "Georgia",
+      "Illinois",
+      "Massachusetts",
+      "Michigan",
+      "New Jersey",
+      "New York",
+      "Ohio",
+      "Pennsylvania",
+      "Rhode Island",
+      "Vermont",
+      "Wisconsin"
+    ],
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "author": "bernd gliwa",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1172727",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "attributionText": "Photo by bernd gliwa, via Wikimedia Commons (CC BY-SA 2.5)",
+    "commonName": "Bitter Bolete",
+    "edibility": "poisonous",
+    "averageWidth": "medium",
+    "capShape": "convex, spherical",
+    "color": "brown",
+    "gillAttachment": "pores",
+    "averageHeight": "medium",
+    "stemRootType": "club",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Leccinum versipelle",
+    "slug": "leccinum-versipelle",
+    "imageUrl": "/images/mushrooms/leccinum-versipelle.jpg",
+    "regions": [
+      "Midwest",
+      "Northeast"
+    ],
+    "states": [
+      "NA"
+    ],
+    "seasons": [
+      "NA"
+    ],
+    "author": "Jörg Hempel",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35679855",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "attributionText": "Photo by Jörg Hempel, via Wikimedia Commons (CC BY-SA 3.0 de)",
+    "commonName": "Orange Birch Bolete",
+    "edibility": "edible",
+    "information": "Toxic if eaten raw or undercooked and will cause severe gastrointestinal illness. Remove the spongy pores from older specimens, slice thinly, and cook thoroughly—frying or simmering for at least 15 to 20 minutes—until completely cooked through.",
+    "averageWidth": "wide",
+    "capShape": "spherical, convex",
+    "color": "brown, orange, red",
+    "gillAttachment": "pores",
+    "averageHeight": "tall",
+    "stemRootType": "swollen",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Stereum hirsutum",
+    "slug": "stereum-hirsutum",
+    "imageUrl": "/images/mushrooms/stereum-hirsutum.jpg",
+    "regions": [
+      "Midwest",
+      "Mountain West",
+      "Northeast",
+      "Pacific Northwest",
+      "West Coast"
+    ],
+    "states": [
+      "California",
+      "Connecticut",
+      "Idaho",
+      "Illinois",
+      "Montana",
+      "Oregon",
+      "Washington"
+    ],
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "author": "Andreas Kunze",
+    "authorUrl": null,
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13259539",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attributionText": "Photo by Andreas Kunze, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Hairy Stereum",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "other",
+    "color": "yellow,orange, gray, brown",
+    "gillAttachment": "free",
+    "averageHeight": "small",
+    "stemRootType": "none",
+    "habitat": "woods"
+  },
+  {
+    "scientificName": "Chondrostereum purpureum",
+    "slug": "chondrostereum-purpureum",
+    "imageUrl": "/images/mushrooms/chondrostereum-purpureum.jpg",
+    "regions": [
+      "Midwest",
+      "Mountain West",
+      "Northeast",
+      "Southeast"
+    ],
+    "states": [
+      "Georgia",
+      "Michigan",
+      "Montana",
+      "New Hampshire"
+    ],
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "author": "User:Strobilomyces",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Strobilomyces",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/652689",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionText": "Photo by User:Strobilomyces, via Wikimedia Commons (CC BY-SA 3.0)",
+    "commonName": "Silver Leaf Fungus",
+    "edibility": "poisonous",
+    "averageWidth": "small",
+    "capShape": "other",
+    "color": "gray, purple",
+    "gillAttachment": "free",
+    "averageHeight": "small",
+    "stemRootType": "none",
+    "habitat": "woods"
+  }
+]
