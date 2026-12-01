@@ -1,15 +1,113 @@
-# Mushroom Identification App — Design Document
+﻿# Mushroom Finder
 
-### Introduction
-Have you ever found a mushroom in the woods but you had no clue what it was? Do you want to learn more about foraging mushrooms safely? Mushroom Finder is here to help:
+## 1. Project Overview
+Mushroom Finder is an ASP.NET Core Razor Pages application for mushroom identification support, searchable mushroom data, and community discussion.
 
-- Helps identify mushroom through a few short questions
-- Learn what mushrooms are poisonous
-- Learn how to properly prep edible mushrooms for safe eating
-- Learn what edible mushrooms are in your region
-- Share pictures, ask/answer questions, and interact with other users in the Mushroom Finder community
+This README documents the **current implementation on master** and separates implemented functionality from original design intent.
 
-The app is perfect for nature enthusiasts, foraging enthusiasts, and people interested in learning more about mushrooms in general.
+## 2. Application Features
+### Mushroom Identification
+- Route: `/Identifier`
+- Uses `Data/Identify_time.json`
+- Trait-based filtering by color, habitat, size, cap shape, gill attachment, and stem/root type
+
+### Mushroom Search
+- Route: `/Search_cs`
+- Uses `Data/Mushroom_Search.json`
+- Client-side filtering by name, region, and season
+
+### Community Forum
+- Route: `/Forum`
+- Authenticated users can create, edit, and delete their own posts
+
+### Community Comments
+- Authenticated users can add, edit, and delete their own comments
+- Ownership restrictions are enforced server-side for comment editing/deletion
+
+### User Authentication
+- ASP.NET Core Identity with SQL Server persistence
+- Register, sign in/out, and lockout-enabled login flow
+
+### Account Management
+- Manage profile, personal data, password changes, personal data download, and account deletion
+
+### Explore
+- Route: `/Explore`
+- GBIF species search integration
+- Open-Meteo location/weather integration
+
+## 3. Technology Stack
+- .NET 8
+- ASP.NET Core Razor Pages
+- Entity Framework Core 8 with SQL Server
+- ASP.NET Core Identity
+- xUnit test project
+- GitHub Actions
+
+## 4. System Architecture
+- Razor Pages UI (`Pages/*`, `Areas/Identity/*`)
+- Minimal API endpoints for public forum reads (`Api/ForumApiEndpoints.cs`)
+- Service integrations (`GbifService`, `OpenMeteoService`)
+- EF Core data access (`ApplicationDbContext` + migrations)
+- JSON datasets under `Data/`
+
+## 5. Database and Data Sources
+### SQL Server + EF Core
+- Identity, forum posts, and forum comments are persisted in SQL Server through EF Core
+- `Mushrooms` table exists in migrations but is not the active source for Identifier/Search pages
+
+### JSON datasets used by implemented features
+- `Data/Identify_time.json`
+- `Data/Mushroom_Search.json`
+- `Data/mushroom_image_credits.json` (present in project; not currently consumed by runtime code)
+
+## 6. External JSON Service Integrations
+- GBIF: `https://api.gbif.org/v1/species/search`
+- Open-Meteo geocoding: `https://geocoding-api.open-meteo.com/v1/search`
+- Open-Meteo weather: `https://api.open-meteo.com/v1/forecast`
+
+**Pending / not verified as complete:** fellow student JSON service integration.
+
+## 7. REST API and OpenAPI Documentation
+Implemented endpoints:
+- `GET /api/forum/posts`
+- `GET /api/forum/posts/{id}`
+
+OpenAPI document:
+- `/api/forum-api.openapi.json`
+- Source: `Mushroom_Finder/wwwroot/api/forum-api.openapi.json`
+
+## 8. Application Screenshots
+- Current README preserves the project logo and original class diagram.
+- Additional current UI screenshots can be added by the team if desired.
+
+## 9. Local Installation and Setup
+1. Install .NET 8 SDK.
+2. Configure `ConnectionStrings__DefaultConnection` for SQL Server.
+3. Apply EF Core migrations.
+4. Run the app and visit `/Identifier`, `/Search_cs`, `/Forum`, `/Explore`.
+
+## 10. Testing
+Existing automated test files in `Mushroom_Finder.Tests`:
+- `InMemoryMushroomCatalogTests`
+- `SearchPageIntegrationTests`
+- `SearchPageModelTests`
+
+## 11. CI/CD and Azure Deployment Status
+- GitHub Actions workflow exists: `.github/workflows/master_mushroom.yml`
+- Workflow builds, publishes, and deploys to Azure Web App.
+
+**Pending / not verified as complete:**
+- Production Azure SQL configuration in deployed environment
+- Automated production migration execution
+- Public Azure deployment validation
+
+## 12. Mushroom Safety and Data Attribution
+- Forum and API include safety disclaimer behavior for identification discussions.
+- Community content is informational and not a guarantee of safe edibility.
+- Image/data attribution metadata is present in project JSON datasets.
+
+## 13. Original Design Documentation
 
 ### Logo
 <img src="https://github.com/Annapoorna-Nair/Mushroom_Finder/blob/master/Images/IMG_1233.PNG" alt="Project Logo" width="300">
@@ -23,6 +121,8 @@ https://canva.link/pbi6jcuj2u5rf6o
 
 ### Class diagram
 <img src="https://github.com/Annapoorna-Nair/Mushroom_Finder/raw/master/Images/Untitled%20(7).png" alt="Project Logo" width="600">
+
+The original functional requirements are preserved below.
 
 ### Function Requirements 
 #### Requirement 100: Enter Mushroom Information
@@ -129,6 +229,8 @@ When I search for mushrooms in fall in the Midwest of the US
 
 Then it should filter out all of the mushrooms and leave info on mushrooms available in that region and season (i.e. wood blewit, lions mane, shaggy mane, velvet foot, and more) and how to prep each of them for safe consumption 
 
+## 14. Team Composition and Project Management
+
 ### Team Composition
 Annapoorna Nair
 
@@ -143,4 +245,7 @@ https://mailuc-my.sharepoint.com/:f:/r/personal/bahojbsa_mail_uc_edu/Documents/G
 
 ### Weekly Meeting 
 Once a week and every Thursday at 1:30pm. 
+
+
+
 
