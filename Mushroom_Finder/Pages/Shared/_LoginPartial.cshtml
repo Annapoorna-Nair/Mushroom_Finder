@@ -2,25 +2,39 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav">
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    var communityUserName = User.Identity?.Name;
+    var accountDisplayName = string.IsNullOrWhiteSpace(communityUserName) ? "Account" : communityUserName;
+}
+
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
+        <a class="nav-link mf-nav-pill @(currentPage == "/Account/Manage/Index" ? "mf-nav-active" : "")"
+           asp-area="Identity"
+           asp-page="/Account/Manage/Index"
+           title="My Account"
+           aria-current="@(currentPage == "/Account/Manage/Index" ? "page" : null)">@accountDisplayName</a>
     </li>
     <li class="nav-item">
-        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+        <form class="d-inline" method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Identifier", new { area = "" })">
+            <button type="submit" class="nav-link mf-nav-pill mf-nav-button">Sign Out</button>
         </form>
     </li>
 }
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
+        <a class="nav-link mf-nav-pill mf-register-link @(currentPage == "/Account/Register" ? "mf-nav-active" : "")"
+           asp-area="Identity"
+           asp-page="/Account/Register"
+           aria-current="@(currentPage == "/Account/Register" ? "page" : null)">Register</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        <a class="nav-link mf-nav-pill @(currentPage == "/Account/Login" ? "mf-nav-active" : "")"
+           asp-area="Identity"
+           asp-page="/Account/Login"
+           aria-current="@(currentPage == "/Account/Login" ? "page" : null)">Sign In</a>
     </li>
 }
-</ul>

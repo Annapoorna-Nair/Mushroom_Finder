@@ -1,0 +1,18 @@
+@page
+@model PersonalDataModel
+@{
+    ViewData["Title"] = "Personal Data";
+}
+
+<div>
+    <h2 class="h5 mb-3">Personal Data &amp; Privacy</h2>
+    <p>Your account stores data such as your community username and private sign-in email.</p>
+    <p>You can download a copy of your personal data or permanently delete your account.</p>
+
+    <form id="download-data" method="post" asp-page="DownloadPersonalData" class="mb-3">
+        <button class="mf-btn-search" type="submit">Download Personal Data</button>
+    </form>
+
+    <p class="mb-2"><strong>Warning:</strong> Deleting your account is permanent and cannot be undone.</p>
+    <a class="mf-account-link" asp-page="DeletePersonalData">Delete Account</a>
+</div>

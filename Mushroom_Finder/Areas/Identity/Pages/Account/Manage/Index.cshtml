@@ -1,0 +1,20 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div>
+    <h2 class="h5 mb-3">Profile</h2>
+    <p>Your community username is public in forum and community spaces. Your email address is private and only used for account sign-in.</p>
+
+    <div class="mb-3">
+        <label class="mf-label" for="CommunityUserName">Community username</label>
+        <input id="CommunityUserName" class="form-control mf-input" value="@Model.CommunityUserName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="mf-label" for="PrivateEmail">Private email address</label>
+        <input id="PrivateEmail" class="form-control mf-input" value="@Model.EmailAddress" readonly />
+    </div>
+</div>

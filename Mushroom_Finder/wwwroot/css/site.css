@@ -44,25 +44,25 @@ button, input, select, textarea {
         align-items: center;
     }
 
-        .mf-navbar > .navbar {
-            width: 100%;
-        }
+    .mf-navbar > .navbar {
+        width: 100%;
+    }
 
-        .mf-navbar .navbar > .container-fluid {
-            width: 100%;
-            padding-right: 36px !important;
-            padding-left: 36px !important;
-        }
+    .mf-navbar .navbar > .container-fluid {
+        width: 100%;
+        padding-right: 36px !important;
+        padding-left: 36px !important;
+    }
 
-        .mf-navbar .navbar-collapse {
-            flex: 1 1 auto;
-            min-width: 0;
-            margin-left: auto;
-        }
+    .mf-navbar .navbar-collapse {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-left: auto;
+    }
 
-        .mf-navbar .navbar-nav {
-            margin-left: auto;
-        }
+    .mf-navbar .navbar-nav {
+        margin-left: auto;
+    }
 }
 
 @media (max-width: 575.98px) {
@@ -233,6 +233,10 @@ button, input, select, textarea {
     background-color: #C9D5B5;
     color: #382E25;
     min-height: 48px;
+}
+
+.mf-footer .text-white {
+    color: #382E25 !important;
 }
 
     .mf-footer .text-white {
@@ -432,9 +436,9 @@ button, input, select, textarea {
     position: relative;
 }
 
-    .mf-password-wrap .mf-input {
-        padding-right: 5.5rem;
-    }
+.mf-password-wrap .mf-input {
+    padding-right: 5.5rem;
+}
 
 .mf-password-toggle {
     position: absolute;
@@ -449,13 +453,13 @@ button, input, select, textarea {
     border-radius: 8px;
 }
 
-    .mf-password-toggle:focus-visible,
-    .mf-account-tab:focus-visible,
-    .mf-account-link:focus-visible,
-    .mf-auth-link:focus-visible {
-        outline: 3px solid var(--mf-footer-olive);
-        outline-offset: 2px;
-    }
+.mf-password-toggle:focus-visible,
+.mf-account-tab:focus-visible,
+.mf-account-link:focus-visible,
+.mf-auth-link:focus-visible {
+    outline: 3px solid var(--mf-footer-olive);
+    outline-offset: 2px;
+}
 
 .mf-auth-link {
     color: var(--mf-footer-olive);
@@ -463,9 +467,9 @@ button, input, select, textarea {
     text-decoration: none;
 }
 
-    .mf-auth-link:hover {
-        text-decoration: underline;
-    }
+.mf-auth-link:hover {
+    text-decoration: underline;
+}
 
 .mf-auth-hints {
     margin-top: 0.35rem;
@@ -517,11 +521,11 @@ button, input, select, textarea {
     border: 1px solid rgba(73, 56, 45, 0.35);
 }
 
-    .mf-account-tab.active,
-    .mf-account-tab:hover {
-        background-color: var(--mf-footer-olive);
-        color: var(--mf-card-cream);
-    }
+.mf-account-tab.active,
+.mf-account-tab:hover {
+    background-color: var(--mf-footer-olive);
+    color: var(--mf-card-cream);
+}
 
 .mf-account-content {
     margin-top: 0.8rem;
@@ -533,6 +537,6 @@ button, input, select, textarea {
     text-decoration: none;
 }
 
-    .mf-account-link:hover {
-        text-decoration: underline;
-    }
+.mf-account-link:hover {
+    text-decoration: underline;
+}

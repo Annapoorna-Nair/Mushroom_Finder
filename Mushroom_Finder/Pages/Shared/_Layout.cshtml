@@ -1,5 +1,4 @@
-﻿﻿﻿
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -18,10 +17,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Mushroom_Finder.styles.css" asp-append-version="true" />
 </head>
-@{
-    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
-}
-<body class="d-flex flex-column min-vh-100">
+    @{ var currentPage = ViewContext.RouteData.Values["page"]?.ToString(); }
+    <body class="d-flex flex-column min-vh-100">
     <header class="mf-navbar">
         <nav class="navbar navbar-expand-lg">
             <div class="container-fluid px-3 px-md-4">
@@ -72,3 +69,4 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.10.12210.168
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mushroom_Finder", "Mushroom_Finder.csproj", "{B62AC9B3-0DC5-4E0D-8115-8FBF906808B6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mushroom_Finder", "Mushroom_Finder.csproj", "{B62AC9B3-0DC5-4E0D-8115-8FBF906808B6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mushroom_Finder.Tests", "..\Mushroom_Finder.Tests\Mushroom_Finder.Tests.csproj", "{5F79B6E2-5CC3-49C7-A130-9B5766CD5B88}"
 EndProject
@@ -49,3 +49,5 @@ Global
 		SolutionGuid = {D510B7B0-A2E2-4530-949C-4A3DEE5AE3AD}
 	EndGlobalSection
 EndGlobal
+
+

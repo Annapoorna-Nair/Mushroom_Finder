@@ -1,0 +1,9 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+}
+
+<nav class="mf-account-nav" aria-label="My Account">
+    <a class="mf-account-tab @(currentPage == "/Account/Manage/Index" ? "active" : string.Empty)" asp-page="./Index">Profile</a>
+    <a class="mf-account-tab @(currentPage == "/Account/Manage/ChangePassword" ? "active" : string.Empty)" asp-page="./ChangePassword">Change Password</a>
+    <a class="mf-account-tab @(currentPage == "/Account/Manage/PersonalData" || currentPage == "/Account/Manage/DeletePersonalData" ? "active" : string.Empty)" asp-page="./PersonalData">Personal Data &amp; Privacy</a>
+</nav>
