@@ -6,8 +6,8 @@ Have you ever found a mushroom in the woods but you had no clue what it was? Do 
 - Helps identify mushroom through a few short questions
 - Learn what mushrooms are poisonous
 - Learn how to properly prep edible mushrooms for safe eating
-- Learn what edible mushrooms are in your region
-- Share pictures, ask/answer questions, and interact with other users in the Mushroom Finder community
+- Learn what mushrooms are in your region
+- Share discoveries, ask/answer questions, and interact with other users in the Mushroom Finder community
 
 The app is perfect for nature enthusiasts, foraging enthusiasts, and people interested in learning more about mushrooms in general.
 
@@ -17,6 +17,9 @@ The app is perfect for nature enthusiasts, foraging enthusiasts, and people inte
 ### Data Feeds
 https://www.kaggle.com/datasets/benedictusjason/edible-and-poisonous-mushroom-classification
 https://www.kaggle.com/datasets/mdhasanahmad/12-mushroom-species-dataset?resource=download
+https://mailuc-my.sharepoint.com/:x:/g/personal/nairap_mail_uc_edu/IQDT-spy3O51RI0SXIvo-YpEAQgJXrmmKMnBPvBK4kQ8HYY?e=QQZAaT
+ - https://visualization.group/data/mushroom/
+https://www.gbif.org/occurrence/search?datasetKey=d714382d-5890-4234-ae81-696eeb53658a
 
 ### Storyboard
 https://canva.link/pbi6jcuj2u5rf6o
@@ -29,7 +32,7 @@ https://canva.link/pbi6jcuj2u5rf6o
 ##### Scenario
 As a user interested in mushrooms, I want to enter information about a mushroom I found so that the application can search for possible matching species.
 ##### Dependencies
-A mushroom database is available and accessible.
+A mushroom species database is available and accessible and has all the characteristics.
 ##### Assumptions
 Users can recognize some basic mushroom characteristics. Each initial question has predefined answer options.
 ###### Example
