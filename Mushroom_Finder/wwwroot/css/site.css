@@ -1,14 +1,14 @@
 :root {
-    --mf-nav-olive: #C9D5B5;
-    --mf-footer-olive: #795B43;
+    --mf-nav-olive: #7d8c4b;
+    --mf-footer-olive: #7d8c4b;
     --mf-page-bg: #F5F2E9;
-    --mf-board-brown: #C3AD96;
+    --mf-board-brown: #5c3427;
     --mf-card-cream: #FFFAF0;
     --mf-pill-sage: #E5EBDA;
-    --mf-btn-sage: #795B43;
-    --mf-btn-sage-hover: #624936;
+    --mf-btn-sage: #311d17;
+    --mf-btn-sage-hover: #5c3427;
     --mf-danger-pink: #C98778;
-    --mf-text-dark: #382E25;
+    --mf-text-dark: #5c3427;
 }
 
 body {
@@ -100,8 +100,8 @@ button, input, select, textarea {
     justify-content: center;
     height: 46px;
     min-width: 92px;
-    background-color: var(--mf-footer-olive);
-    color: var(--mf-card-cream) !important;
+    background-color: #e5e7d4;
+    color: #000 !important;
     border: 0;
     border-radius: 999px;
     padding: 0 1.15rem !important;
@@ -119,7 +119,8 @@ button, input, select, textarea {
     }
 
     .mf-nav-pill.mf-nav-active {
-        background-color: #49382D;
+        background-color: #e5e7d4;
+        color: #000 !important;
         font-weight: 600;
     }
 
@@ -230,17 +231,17 @@ button, input, select, textarea {
 
 /* Footer */
 .mf-footer {
-    background-color: #C9D5B5;
-    color: #382E25;
+    background-color: var(--mf-nav-olive) !important;
+    color: #5c3427;
     min-height: 48px;
 }
 
 .mf-footer .text-white {
-    color: #382E25 !important;
+    color: #5c3427 !important;
 }
 
     .mf-footer .text-white {
-        color: #382E25 !important;
+        color: #5c3427 !important;
     }
 /* ===== Search Page Full-Fit Layout ===== */
 .search-page-wrapper {
@@ -308,7 +309,7 @@ button, input, select, textarea {
 }
 
 .filter-pill {
-    background-color: var(--mf-footer-olive);
+    background-color: #311d17;
     color: var(--mf-card-cream);
     border: 1px solid var(--mf-footer-olive);
     border-radius: 999px;
@@ -322,7 +323,7 @@ button, input, select, textarea {
 }
 
     .filter-pill:hover {
-        background-color: #624936;
+        background-color: #5c3427;
     }
 
 /* 3-Column Mushroom Cards */

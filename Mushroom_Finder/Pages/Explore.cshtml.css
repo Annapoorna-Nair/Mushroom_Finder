@@ -122,7 +122,7 @@
     min-height: 44px;
     border: 0;
     border-radius: 999px;
-    background: #795B43;
+    background: #311d17;
     color: #FFFAF0;
     padding: 0 1.05rem;
     font-weight: 600;
@@ -130,7 +130,7 @@
 }
 
 .explore-button:hover {
-    background: #624936;
+    background: #5c3427;
     transform: translateY(-1px);
 }
 
