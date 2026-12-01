@@ -33,6 +33,11 @@ builder.Services.AddHttpClient<OpenMeteoService>(client =>
 {
     client.Timeout = TimeSpan.FromSeconds(10);
 });
+builder.Services.AddHttpClient<CincyEventsService>(client =>
+{
+    client.BaseAddress = new Uri("https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/");
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
 builder.Services.AddRazorPages();
 
 var app = builder.Build();

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Mushroom_Finder.Models;
 using Mushroom_Finder.Services;
@@ -15,7 +16,7 @@ namespace Mushroom_Finder.Pages
             ILogger<Search_csModel> logger)
         {
             _catalog = catalog;
-            _logger = logger;
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
         public List<Mushroom> Mushrooms { get; private set; } = [];
