@@ -1,7 +1,70 @@
 ﻿@page
 @model Mushroom_Finder.Pages.IdentifierModel
+@using System.Text.Json
+@inject IWebHostEnvironment HostEnvironment
 @{
     ViewData["Title"] = "Mushroom Identifier";
+
+    var selectedColors = Request.Query["color"].ToArray();
+    var selectedHabitat = Request.Query["location"].ToString();
+    var selectedHeight = Request.Query["height"].ToString();
+    var selectedWidth = Request.Query["width"].ToString();
+    var selectedCapShape = Request.Query["cap shape"].ToString();
+    var selectedGills = Request.Query["gills"].ToString();
+    var selectedStemShape = Request.Query["stem shape"].ToString();
+    JsonElement matchedMushroom = default;
+    var matchingMushrooms = Array.Empty<JsonElement>();
+    var hasMatch = false;
+    var hasMultipleMatches = false;
+    var statusColor = "#f2d27d";
+
+    string Normalize(string value) => value.Trim().ToLowerInvariant();
+    string MapHeight(string value) => Normalize(value) == "short" ? "small" : Normalize(value);
+    string MapWidth(string value) => Normalize(value) == "thin" ? "small" : Normalize(value);
+    string MapCapShape(string value) => Normalize(value) == "other" ? "other" : Normalize(value);
+    string MapStemShape(string value) => Normalize(value) == "other" ? "non" : Normalize(value);
+    string MapHabitat(string value) => Normalize(value) switch
+    {
+        "grasses" => "grass",
+        "meadows" => "meadow",
+        "moorland" => "shrub",
+        _ => Normalize(value)
+    };
+    string GetValue(JsonElement record, string property) => record.TryGetProperty(property, out var value) ? value.GetString() ?? "" : "";
+    string GetInformation(JsonElement record) => GetValue(record, "information").Replace("information:", "", StringComparison.OrdinalIgnoreCase).Trim();
+    string GetImageUrl(JsonElement record) => GetValue(record, "imageUrl").Replace("/images/mushrooms/", "/images/", StringComparison.OrdinalIgnoreCase);
+    bool ContainsValue(JsonElement record, string property, string value) =>
+        GetValue(record, property).Split(',', StringSplitOptions.RemoveEmptyEntries).Any(item => Normalize(item) == Normalize(value));
+
+    var jsonPath = System.IO.Path.Combine(HostEnvironment.ContentRootPath, "Data", "Identify_time.json");
+    if (selectedColors.Length > 0 && System.IO.File.Exists(jsonPath))
+    {
+        var mushrooms = JsonSerializer.Deserialize<JsonElement[]>(System.IO.File.ReadAllText(jsonPath)) ?? [];
+        matchingMushrooms = mushrooms.Where(record =>
+            selectedColors.All(color => ContainsValue(record, "color", color)) &&
+            ContainsValue(record, "habitat", MapHabitat(selectedHabitat)) &&
+            ContainsValue(record, "averageHeight", MapHeight(selectedHeight)) &&
+            ContainsValue(record, "averageWidth", MapWidth(selectedWidth)) &&
+            ContainsValue(record, "capShape", MapCapShape(selectedCapShape)) &&
+            ContainsValue(record, "gillAttachment", selectedGills) &&
+            ContainsValue(record, "stemRootType", MapStemShape(selectedStemShape))).ToArray();
+        hasMatch = matchingMushrooms.Length == 1;
+        hasMultipleMatches = matchingMushrooms.Length > 1;
+        if (hasMatch)
+        {
+            matchedMushroom = matchingMushrooms[0];
+        }
+
+        if (hasMatch)
+        {
+            statusColor = Normalize(GetValue(matchedMushroom, "edibility")) switch
+            {
+                "edible" => "#b8d9a8",
+                "poisonous" => "#e7aaa5",
+                _ => "#f2d27d"
+            };
+        }
+    }
 }
 
 <div class="identifier-page">
@@ -12,7 +75,7 @@
 
     <div class="identifier-layout">
         <section class="identifier-form-card">
-            <form>
+            <form method="get">
                 <h2 class="identifier-form-title">Describe What You See</h2>
 
                 <h3 class="identifier-section-title">Color</h3>
@@ -47,17 +110,17 @@
                 <h3 class="identifier-section-title">Height</h3>
                 <details class="identifier-options">
                     <summary>Select a height</summary>
-                    <label><input type="radio" name="height" value="Short"> Short</label><br>
-                    <label><input type="radio" name="height" value="Medium"> Medium</label><br>
-                    <label><input type="radio" name="height" value="Tall"> Tall</label>
+                    <label><input type="radio" name="height" value="Short"> Short <small style="font-size:.8em; color:#777; font-weight:400;">&lt;6.0 cm</small></label><br>
+                    <label><input type="radio" name="height" value="Medium"> Medium <small style="font-size:.8em; color:#777; font-weight:400;">6.1 cm–10.0 cm</small></label><br>
+                    <label><input type="radio" name="height" value="Tall"> Tall <small style="font-size:.8em; color:#777; font-weight:400;">&gt;10.0 cm</small></label>
                 </details>
 
                 <h3 class="identifier-section-title">Width</h3>
                 <details class="identifier-options">
                     <summary>Select a width</summary>
-                    <label><input type="radio" name="width" value="Thin"> Thin</label><br>
-                    <label><input type="radio" name="width" value="Medium"> Medium</label><br>
-                    <label><input type="radio" name="width" value="Wide"> Wide </label>
+                    <label><input type="radio" name="width" value="Thin"> Thin <small style="font-size:.8em; color:#777; font-weight:400;">&lt;7.0 cm</small></label><br>
+                    <label><input type="radio" name="width" value="Medium"> Medium <small style="font-size:.8em; color:#777; font-weight:400;">7.0 cm–10.5 cm</small></label><br>
+                    <label><input type="radio" name="width" value="Wide"> Wide <small style="font-size:.8em; color:#777; font-weight:400;">&gt;10.5 cm</small></label>
                 </details>
 
                 <h3 class="identifier-section-title">Cap shape</h3>
@@ -153,18 +216,32 @@
         <section class="identifier-results-card">
             <article class="identifier-result" data-result="mushroom-result">
                 <div class="identifier-result-grid">
-                    <img class="identifier-result-image" data-result-field="image" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Amanita_muscaria_2011_G1.JPG" alt="Mushroom identification result" />
+                    @if (hasMatch)
+                    {
+                        <img class="identifier-result-image" data-result-field="image" src="@GetImageUrl(matchedMushroom)" alt="@GetValue(matchedMushroom, "commonName")" />
+                    }
                     <div class="identifier-result-copy">
-                        <h2 class="identifier-species" data-result-field="commonName">Common name</h2>
-                        <p class="identifier-scientific-name" data-result-field="scientificName">Scientific name</p>
-                        <div class="identifier-safety-status" data-result-field="edibility">Edibility status</div>
+                        <h2 class="identifier-species" data-result-field="commonName">@(hasMatch ? GetValue(matchedMushroom, "commonName") : "Common name")</h2>
+                        <p class="identifier-scientific-name" data-result-field="scientificName">@(hasMatch ? GetValue(matchedMushroom, "scientificName") : "Scientific name")</p>
+                        <div class="identifier-safety-status" data-result-field="edibility" style="background-color:@statusColor;">@(hasMatch ? GetValue(matchedMushroom, "edibility") : "Edibility status")</div>
                     </div>
                 </div>
                 <div class="identifier-info">
                     <h3 data-result-field="informationTitle">Information</h3>
-                    <p data-result-field="information">Information about this mushroom will appear here.</p>
-                    <p data-result-field="safetyInformation">Safety information will appear here.</p>
-                    <a data-result-field="poisonControlLink" href="#">Poison Control information</a>
+                    @if (hasMultipleMatches)
+                    {
+                        <p data-result-field="multipleResultsInformation">More than one possible mushroom was found. Please go to the form to ask for more help.</p>
+                        <a asp-page="/Forum" data-result-field="forumLink">Go to the form</a>
+                    }
+                    else if (hasMatch && Normalize(GetValue(matchedMushroom, "edibility")) == "poisonous")
+                    {
+                        <p data-result-field="safetyInformation">Do not eat or handle this mushroom.</p>
+                        <a data-result-field="poisonControlLink" href="https://www.poison.org/" target="_blank" rel="noopener noreferrer">Poison Control information</a>
+                    }
+                    else if (hasMatch && Normalize(GetValue(matchedMushroom, "edibility")) == "edible")
+                    {
+                        <p data-result-field="information">@GetInformation(matchedMushroom)</p>
+                    }
                 </div>
             </article>
         </section>
