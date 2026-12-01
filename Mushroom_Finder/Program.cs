@@ -68,57 +68,64 @@ app.MapGet("/api/mushrooms", async (IConfiguration config, IWebHostEnvironment e
 
     if (!string.IsNullOrWhiteSpace(rawConn))
     {
-        var connStr = NormalizeMySqlConnectionString(rawConn);
-        var mushrooms = new List<MushroomSpecies>();
-
-        await using var conn = new MySqlConnection(connStr);
-        await conn.OpenAsync();
-
-        const string sql = """
-            SELECT id, scientific_name, common_name, slug, image_url,
-                   regions, states, seasons, author, author_url,
-                   source, source_url, license, license_url, attribution_text,
-                   edibility, information, average_width, cap_shape, color,
-                   gill_attachment, average_height, stem_root_type, habitat
-            FROM mushroom_species
-            ORDER BY id;
-            """;
-
-        await using var cmd = new MySqlCommand(sql, conn);
-        await using var reader = await cmd.ExecuteReaderAsync();
-
-        while (await reader.ReadAsync())
+        try
         {
-            mushrooms.Add(new MushroomSpecies
-            {
-                Id = reader.GetInt32(0),
-                ScientificName = reader.IsDBNull(1) ? null : reader.GetString(1),
-                CommonName = reader.IsDBNull(2) ? null : reader.GetString(2),
-                Slug = reader.IsDBNull(3) ? null : reader.GetString(3),
-                ImageUrl = reader.IsDBNull(4) ? null : reader.GetString(4),
-                Regions = reader.IsDBNull(5) ? null : reader.GetString(5),
-                States = reader.IsDBNull(6) ? null : reader.GetString(6),
-                Seasons = reader.IsDBNull(7) ? null : reader.GetString(7),
-                Author = reader.IsDBNull(8) ? null : reader.GetString(8),
-                AuthorUrl = reader.IsDBNull(9) ? null : reader.GetString(9),
-                Source = reader.IsDBNull(10) ? null : reader.GetString(10),
-                SourceUrl = reader.IsDBNull(11) ? null : reader.GetString(11),
-                License = reader.IsDBNull(12) ? null : reader.GetString(12),
-                LicenseUrl = reader.IsDBNull(13) ? null : reader.GetString(13),
-                AttributionText = reader.IsDBNull(14) ? null : reader.GetString(14),
-                Edibility = reader.IsDBNull(15) ? null : reader.GetString(15),
-                Information = reader.IsDBNull(16) ? null : reader.GetString(16),
-                AverageWidth = reader.IsDBNull(17) ? null : reader.GetString(17),
-                CapShape = reader.IsDBNull(18) ? null : reader.GetString(18),
-                Color = reader.IsDBNull(19) ? null : reader.GetString(19),
-                GillAttachment = reader.IsDBNull(20) ? null : reader.GetString(20),
-                AverageHeight = reader.IsDBNull(21) ? null : reader.GetString(21),
-                StemRootType = reader.IsDBNull(22) ? null : reader.GetString(22),
-                Habitat = reader.IsDBNull(23) ? null : reader.GetString(23)
-            });
-        }
+            var connStr = NormalizeMySqlConnectionString(rawConn);
+            var mushrooms = new List<MushroomSpecies>();
 
-        return Results.Json(mushrooms);
+            await using var conn = new MySqlConnection(connStr);
+            await conn.OpenAsync();
+
+            const string sql = """
+                SELECT `ID`, `scientific_name`, `common_name`, `slug`, `image_url`,
+                       `regions`, `states`, `seasons`, `author`, `author_url`,
+                       `source`, `source_url`, `license`, `license_url`, `attribution_text`,
+                       `edibility`, `information`, `average_width`, `cap_shape`, `color`,
+                       `gill_attachment`, `average_height`, `stem_root_type`, `habitat`
+                FROM `mushroom_species_info`.`mushroom_species`
+                ORDER BY `ID`;
+                """;
+
+            await using var cmd = new MySqlCommand(sql, conn);
+            await using var reader = await cmd.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                mushrooms.Add(new MushroomSpecies
+                {
+                    Id = reader.IsDBNull(0) ? 0 : Convert.ToInt32(reader.GetValue(0)),
+                    ScientificName = reader.IsDBNull(1) ? null : reader.GetValue(1)?.ToString(),
+                    CommonName = reader.IsDBNull(2) ? null : reader.GetValue(2)?.ToString(),
+                    Slug = reader.IsDBNull(3) ? null : reader.GetValue(3)?.ToString(),
+                    ImageUrl = reader.IsDBNull(4) ? null : reader.GetValue(4)?.ToString(),
+                    Regions = reader.IsDBNull(5) ? null : reader.GetValue(5)?.ToString(),
+                    States = reader.IsDBNull(6) ? null : reader.GetValue(6)?.ToString(),
+                    Seasons = reader.IsDBNull(7) ? null : reader.GetValue(7)?.ToString(),
+                    Author = reader.IsDBNull(8) ? null : reader.GetValue(8)?.ToString(),
+                    AuthorUrl = reader.IsDBNull(9) ? null : reader.GetValue(9)?.ToString(),
+                    Source = reader.IsDBNull(10) ? null : reader.GetValue(10)?.ToString(),
+                    SourceUrl = reader.IsDBNull(11) ? null : reader.GetValue(11)?.ToString(),
+                    License = reader.IsDBNull(12) ? null : reader.GetValue(12)?.ToString(),
+                    LicenseUrl = reader.IsDBNull(13) ? null : reader.GetValue(13)?.ToString(),
+                    AttributionText = reader.IsDBNull(14) ? null : reader.GetValue(14)?.ToString(),
+                    Edibility = reader.IsDBNull(15) ? null : reader.GetValue(15)?.ToString(),
+                    Information = reader.IsDBNull(16) ? null : reader.GetValue(16)?.ToString(),
+                    AverageWidth = reader.IsDBNull(17) ? null : reader.GetValue(17)?.ToString(),
+                    CapShape = reader.IsDBNull(18) ? null : reader.GetValue(18)?.ToString(),
+                    Color = reader.IsDBNull(19) ? null : reader.GetValue(19)?.ToString(),
+                    GillAttachment = reader.IsDBNull(20) ? null : reader.GetValue(20)?.ToString(),
+                    AverageHeight = reader.IsDBNull(21) ? null : reader.GetValue(21)?.ToString(),
+                    StemRootType = reader.IsDBNull(22) ? null : reader.GetValue(22)?.ToString(),
+                    Habitat = reader.IsDBNull(23) ? null : reader.GetValue(23)?.ToString()
+                });
+            }
+
+            return Results.Json(mushrooms);
+        }
+        catch (Exception ex)
+        {
+            return Results.Json(new { error = ex.Message }, statusCode: StatusCodes.Status500InternalServerError);
+        }
     }
 
     var jsonPath = Path.Combine(env.ContentRootPath, "mushrooms.json");
