@@ -10,7 +10,7 @@
 
 .identifier-intro h1 {
     margin: 0 0 0.4rem;
-    color: #382E25;
+    color: #FFFAF0;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -19,7 +19,7 @@
 .identifier-intro p {
     max-width: 46rem;
     margin: 0;
-    color: #706052;
+    color: #FFFAF0;
 }
 
 .identifier-layout {
@@ -107,7 +107,7 @@
     padding: 0 2rem;
     border: 0;
     border-radius: 999px;
-    background: #795B43;
+    background: #311d17;
     color: #FFFAF0;
     font: 600 0.95rem 'Inter', sans-serif;
     cursor: pointer;
@@ -115,7 +115,7 @@
 }
 
 .identifier-search-button:hover {
-    background: #624936;
+    background: #5c3427;
     transform: translateY(-1px);
 }
 
