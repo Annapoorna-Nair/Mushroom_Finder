@@ -17,7 +17,7 @@
 
 Mushroom Finder is a web application for people who want to learn about mushrooms, explore possible species matches, and share discoveries with others. It brings together a searchable mushroom catalog, characteristic-based identification, community discussions, and live information from public data services.
 
-> **Safety Notice:** Mushroom Finder is an educational resource, not a definitive identification or edibility tool. Never consume a wild mushroom based on application results, online information, or community suggestions.
+> **Safety Notice:** Mushroom Finder is an educational resource, not a definitive identification or edibility tool. Never consume a wild mushroom solely based on application results, online information, or community suggestions.
 
 ---
 
