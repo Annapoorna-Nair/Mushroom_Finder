@@ -238,6 +238,10 @@ button, input, select, textarea {
 .mf-footer .text-white {
     color: #382E25 !important;
 }
+
+    .mf-footer .text-white {
+        color: #382E25 !important;
+    }
 /* ===== Search Page Full-Fit Layout ===== */
 .search-page-wrapper {
     background-color: var(--mf-board-brown);

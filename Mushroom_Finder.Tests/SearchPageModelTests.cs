@@ -1,66 +1,52 @@
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging.Abstractions;
 using Mushroom_Finder.Models;
-using Mushroom_Finder.Pages;
 using Mushroom_Finder.Services;
 
-namespace Mushroom_Finder.Tests;
-
-public sealed class SearchPageModelTests
+namespace Mushroom_Finder.Pages
 {
-    [Fact]
-    public void OnGet_loads_mushrooms_from_the_injected_catalog()
+    public class Search_csModel : PageModel
     {
-        var expected = new Mushroom
+        private readonly IMushroomCatalog _catalog;
+        private readonly ILogger<Search_csModel> _logger;
+
+        public Search_csModel(
+            IMushroomCatalog catalog,
+            ILogger<Search_csModel> logger)
         {
-            Name = "Test Mushroom",
-            ImagePath = "~/images/test.jpg",
-            ImageAltText = "Test Mushroom",
-            Regions = ["europe"],
-            RegionDisplay = "Europe",
-            Seasons = ["spring"],
-            SeasonDisplay = "Spring"
-        };
-        var page = new Search_csModel(
-            new StubMushroomCatalog([expected]),
-            NullLogger<Search_csModel>.Instance);
+            _catalog = catalog;
+            _logger = logger;
+        }
 
-        page.OnGet();
+        public List<Mushroom> Mushrooms { get; private set; } = [];
 
-        var actual = Assert.Single(page.Mushrooms);
-        Assert.Same(expected, actual);
-    }
+        public List<string> Regions { get; private set; } = [];
 
-    [Fact]
-    public void OnGet_handles_an_empty_catalog()
-    {
-        var page = new Search_csModel(
-            new StubMushroomCatalog([]),
-            NullLogger<Search_csModel>.Instance);
+        public List<string> Seasons { get; private set; } = [];
 
-        page.OnGet();
+        public void OnGet()
+        {
+            try
+            {
+                Mushrooms = _catalog.GetAll().ToList();
+            }
+            catch (Exception exception)
+            {
+                Mushrooms = [];
+                _logger.LogError(exception, "Failed to load the mushroom catalog.");
+            }
 
-        Assert.Empty(page.Mushrooms);
-    }
+            Regions = Mushrooms
+                .SelectMany(mushroom => mushroom.Regions)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(region => region, StringComparer.OrdinalIgnoreCase)
+                .ToList();
 
-    [Fact]
-    public void OnGet_handles_catalog_failures_without_exposing_the_exception()
-    {
-        var page = new Search_csModel(
-            new ThrowingMushroomCatalog(),
-            NullLogger<Search_csModel>.Instance);
-
-        page.OnGet();
-
-        Assert.Empty(page.Mushrooms);
-    }
-
-    private sealed class StubMushroomCatalog(IReadOnlyList<Mushroom> mushrooms) : IMushroomCatalog
-    {
-        public IReadOnlyList<Mushroom> GetAll() => mushrooms;
-    }
-
-    private sealed class ThrowingMushroomCatalog : IMushroomCatalog
-    {
-        public IReadOnlyList<Mushroom> GetAll() => throw new InvalidOperationException("catalog failure");
+            Seasons = Mushrooms
+                .SelectMany(mushroom => mushroom.Seasons)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(season => season, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
     }
 }

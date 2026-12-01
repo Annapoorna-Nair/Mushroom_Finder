@@ -1,33 +1,128 @@
+using System.Text.Json;
+
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Mushroom_Finder.Models;
-using Mushroom_Finder.Services;
+
+
 
 namespace Mushroom_Finder.Pages
-{
-    public class Search_csModel : PageModel
-    {
-        private readonly IMushroomCatalog _mushroomCatalog;
-        private readonly ILogger<Search_csModel> _logger;
 
-        public Search_csModel(IMushroomCatalog mushroomCatalog, ILogger<Search_csModel> logger)
+{
+
+    public class Search_csModel : PageModel
+
+    {
+
+        private readonly IWebHostEnvironment _environment;
+
+
+
+        public Search_csModel(IWebHostEnvironment environment)
+
         {
-            _mushroomCatalog = mushroomCatalog;
-            _logger = logger;
+
+            _environment = environment;
+
         }
 
-        public IReadOnlyList<Mushroom> Mushrooms { get; private set; } = Array.Empty<Mushroom>();
+
+
+        public List<Mushroom> Mushrooms { get; private set; } = [];
+
+
+
+        public List<string> Regions { get; private set; } = [];
+
+
+
+        public List<string> Seasons { get; private set; } = [];
+
+
 
         public void OnGet()
+
         {
-            try
+
+            var dataPath = Path.Combine(_environment.ContentRootPath, "Data", "Mushroom_Search.json");
+
+            var json = System.IO.File.ReadAllText(dataPath);
+
+            Mushrooms = JsonSerializer.Deserialize<List<Mushroom>>(json, new JsonSerializerOptions
+
             {
-                Mushrooms = _mushroomCatalog.GetAll() ?? Array.Empty<Mushroom>();
-            }
-            catch (Exception exception)
-            {
-                _logger.LogError(exception, "Unable to load the mushroom catalog for the Search page.");
-                Mushrooms = Array.Empty<Mushroom>();
-            }
+
+                PropertyNameCaseInsensitive = true
+
+            }) ?? [];
+
+
+
+            Regions = Mushrooms
+
+            .SelectMany(mushroom => mushroom.Regions)
+
+            .Where(region => !string.Equals(region, "NA", StringComparison.OrdinalIgnoreCase))
+
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+
+            .OrderBy(region => region, StringComparer.OrdinalIgnoreCase)
+
+            .ToList();
+
+
+
+            Seasons = Mushrooms
+
+            .SelectMany(mushroom => mushroom.Seasons)
+
+            .Where(season => !string.Equals(season, "NA", StringComparison.OrdinalIgnoreCase))
+
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+
+            .OrderBy(season => season, StringComparer.OrdinalIgnoreCase)
+
+            .ToList();
+
         }
+
+
+
+        public sealed class Mushroom
+
+        {
+
+            public string ScientificName { get; set; } = string.Empty;
+
+
+
+            public string Slug { get; set; } = string.Empty;
+
+
+
+            public string ImageUrl { get; set; } = string.Empty;
+
+
+
+            public List<string> Regions { get; set; } = [];
+
+
+
+            public List<string> States { get; set; } = [];
+
+
+
+            public List<string> Seasons { get; set; } = [];
+
+
+
+            public string AttributionText { get; set; } = string.Empty;
+
+
+
+            public string SourceUrl { get; set; } = string.Empty;
+
+        }
+
     }
+
 }
+
