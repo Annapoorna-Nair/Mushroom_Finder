@@ -134,11 +134,17 @@ The Open-Meteo integration provides current weather information to help users un
 
 Both integrations use HTTP requests and typed JSON response models. External data is displayed directly without being stored in the application's SQL Server database.
 
-#### Community Resources
+#### Community Resources – Cincy Events
 
-A Community Resources section is reserved for additional information provided by another student group's JSON service.
+The Cincy Events integration connects to another student group's JSON service, allowing users to discover local community events.
 
-This integration is currently pending.
+**Key functionality:**
+
+- Retrieve event information directly from the Cincy Events API.
+- Display available community events in a human-readable format.
+- Provide access to local community activities within the Explore feature.
+
+**API:** [Cincy Events](https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events)
 
 **Page:** `/Explore`
 
@@ -233,6 +239,7 @@ The project uses publicly available mushroom datasets and external information s
 
 - [Edible and Poisonous Mushroom Classification](https://www.kaggle.com/datasets/benedictusjason/edible-and-poisonous-mushroom-classification)
 - [12 Mushroom Species Dataset](https://www.kaggle.com/datasets/mdhasanahmad/12-mushroom-species-dataset?resource=download)
+- [Cincy Events (Fellow Student Group)](https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events)
 
 ### External Services
 
@@ -376,13 +383,5 @@ The complete original scenarios, dependencies, assumptions, and examples remain 
 - Annapoorna Nair
 - Sara Bahojb Ghods
 - Chau Trinh
-
-### Project Management
-
-The team uses a shared project board to organize weekly tasks, coordinate development activities, and track project progress.
-
-[Team Project Board](https://mailuc-my.sharepoint.com/:f:/r/personal/bahojbsa_mail_uc_edu/Documents/Group_Project_Cloud_Integration?d=w7831c547d2444139b21d755227ce5e09&csf=1&web=1&e=wSZ1PW)
-
-University access may be required to view the project board.
 
 **Weekly Meeting:** Thursday at 1:30 PM.
