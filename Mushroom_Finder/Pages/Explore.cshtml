@@ -7,7 +7,7 @@
 <div class="explore-page">
     <header class="explore-header-card">
         <h1>Explore</h1>
-        <p>Discover mushroom taxonomy and outdoor conditions from public data services.</p>
+        <p>Discover mushroom species, explore outdoor conditions, and find upcoming local community events.</p>
     </header>
 
     <div class="explore-layout">
@@ -153,8 +153,76 @@
 
     <section class="explore-community-resources" aria-labelledby="community-resources-heading">
         <h2 id="community-resources-heading">Community Resources</h2>
-        <p>Discover additional information and resources from our community partners.</p>
-        <p class="explore-coming-soon">Coming soon</p>
+        <p>Discover upcoming events and outdoor activities in the Cincinnati area through our community partners.</p>
+        <div class="explore-community-events" aria-labelledby="upcoming-community-events-heading">
+            <h3 id="upcoming-community-events-heading">Upcoming Community Events</h3>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CommunityEventsErrorMessage))
+            {
+                <p class="explore-error" role="alert">@Model.CommunityEventsErrorMessage</p>
+            }
+            else if (Model.CommunityEvents.Count == 0)
+            {
+                <p class="explore-empty" role="status">No upcoming community events are available right now.</p>
+            }
+            else
+            {
+                <div class="explore-community-grid">
+                    @foreach (var evt in Model.CommunityEvents)
+                    {
+                        <article class="explore-community-card">
+                            <div class="explore-community-image-wrap">
+                                @if (evt.ImageUrl is not null)
+                                {
+                                    <img class="explore-community-image"
+                                         src="@evt.ImageUrl"
+                                         alt="@evt.Name"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; this.parentElement.querySelector('.explore-community-image-placeholder').style.display='flex';" />
+                                    <div class="explore-community-image-placeholder" style="display:none;" role="img" aria-label="Event image unavailable">
+                                        Image unavailable
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="explore-community-image-placeholder" role="img" aria-label="Event image unavailable">
+                                        Image unavailable
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="explore-community-card-body">
+                                <h4>@evt.Name</h4>
+                                <p><strong>Location:</strong> @evt.Location</p>
+                                <p><strong>Category:</strong> @evt.Category</p>
+                                <p class="explore-community-description">@evt.Description</p>
+
+                                <p class="explore-community-upcoming-label">Upcoming dates</p>
+                                <div class="explore-community-occurrences" aria-label="Upcoming dates">
+                                    @foreach (var occurrence in evt.Occurrences)
+                                    {
+                                        <div class="explore-community-occurrence-row">
+                                            <span class="explore-community-date">@occurrence.DateTimeDisplay</span>
+
+                                            @if (occurrence.EventUrl is not null)
+                                            {
+                                                <a class="explore-community-event-button" href="@occurrence.EventUrl" target="_blank" rel="noopener noreferrer">View Event</a>
+                                            }
+                                            else
+                                            {
+                                                <span class="explore-community-link-unavailable">Link unavailable</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+
+            <p class="explore-source">Source: <a href="https://cincyevents-e3ekc3a9azggc3f2.eastus-01.azurewebsites.net/api/events" target="_blank" rel="noopener noreferrer">Cincy Events API</a></p>
+        </div>
     </section>
 </div>
 
